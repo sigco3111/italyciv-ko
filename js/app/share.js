@@ -131,7 +131,7 @@ export function composeImage(info, { height = IMG_H } = {}) {
   ctx.fillStyle = "#ecd08e";
   ctx.font = `24px ${SERIF}`;
   spaced(ctx, 1.5);
-  ctx.fillText((lens ? t("LENTE " + lens.name, lens.name + " LENS") : t("Terreno", "Terrain")).toUpperCase(), mx + 50, cy - 8);
+  ctx.fillText((lens ? t("LENTE " + lens.name, lens.name + " LENS", lens.name + " 렌즈") : t("Terreno", "Terrain", "지형")).toUpperCase(), mx + 50, cy - 8);
   spaced(ctx, 0);
   if (lens?.ramp?.length) {
     const rx = mx + 50, ry = cy + 4, rw = 330, rh = 12;

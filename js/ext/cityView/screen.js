@@ -47,7 +47,7 @@ function header(m) {
     : `<span class="chip">${esc(s.abbr)}</span>`)).join("");
   const g = Number.isFinite(c.growth) ? c.growth : null;
   const yrs = Array.isArray(c.growth_years) ? c.growth_years : null;
-  const growth = g == null ? "" : `<span class="cv-growth ${g >= 0 ? "good" : "bad"}" title="${tr(`Variazione dei residenti ${yrs ? `${yrs[0]}–${yrs[1]}` : ""} (ISTAT, 1° gennaio). Italia: ${signed(n.growth, 2)}`, `Population change ${yrs ? `${yrs[0]}–${yrs[1]}` : ""} (ISTAT, 1 January). Italy: ${signed(n.growth, 2)}`, `주민 증감 ${yrs ? `${yrs[0]}–${yrs[1]}` : ""} (ISTAT, 1월 1일 기준). 이탈리아: ${signed(n.growth, 2)}`)}">${g >= 0 ? "▲" : "▼"} ${dec(Math.abs(g * 100), 2)}%${yrs ? ` <small>${tr("dal", "since")} ${yrs[0]}</small>` : ""}</span>`;
+  const growth = g == null ? "" : `<span class="cv-growth ${g >= 0 ? "good" : "bad"}" title="${tr(`Variazione dei residenti ${yrs ? `${yrs[0]}–${yrs[1]}` : ""} (ISTAT, 1° gennaio). Italia: ${signed(n.growth, 2)}`, `Population change ${yrs ? `${yrs[0]}–${yrs[1]}` : ""} (ISTAT, 1 January). Italy: ${signed(n.growth, 2)}`, `주민 증감 ${yrs ? `${yrs[0]}–${yrs[1]}` : ""} (ISTAT, 1월 1일 기준). 이탈리아: ${signed(n.growth, 2)}`)}">${g >= 0 ? "▲" : "▼"} ${dec(Math.abs(g * 100), 2)}%${yrs ? ` <small>${tr("dal " + yrs[0], "since " + yrs[0], yrs[0] + "년~")}</small>` : ""}</span>`;
   const r = c.ranks || {};
   const N = (k) => countOf(cities, k);
   return `

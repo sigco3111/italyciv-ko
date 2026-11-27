@@ -98,7 +98,7 @@ export function growthSpan(o, n = null) {
   const tip = t(`Variazione dei residenti ${period} (ISTAT, 1° gennaio): ${p(o.growth)}${us}`, `Population change ${period} (ISTAT, 1 January): ${p(o.growth)}${us}`, `주민 증감 ${period} (ISTAT, 1월 1일 기준): ${p(o.growth)}${us}`);
   const cls = o.growth >= 0 ? "good" : "bad";
   return ` · <span class="growth ${cls}" title="${esc(tip)}">${o.growth >= 0 ? "▲" : "▼"} ${Math.abs(o.growth * 100).toFixed(1).replace(".", DEC)}%${
-    yrs ? ` <span class="since">${t("dal", "since")} ${yrs[0]}</span>` : ""}</span>`;
+    yrs ? ` <span class="since">${t("dal " + yrs[0], "since " + yrs[0], yrs[0] + "년~")}</span>` : ""}}</span>`;
 }
 
 export const popLine = (o, extra = "") =>

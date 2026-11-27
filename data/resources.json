@@ -130,7 +130,8 @@
       "state": "PUG",
       "cbsa": "074001",
       "county": "074",
-      "detail_en": "in service since 1992, Enel SpA"
+      "detail_en": "in service since 1992, Enel SpA",
+      "detail_ko": "1992년 가동, Enel SpA"
     },
     {
       "type": "oil",
@@ -155,7 +156,8 @@
       "state": "LAZ",
       "cbsa": "058091",
       "county": "058",
-      "detail_en": "in service since 2009, Enel"
+      "detail_en": "in service since 2009, Enel",
+      "detail_ko": "2009년 가동, Enel"
     },
     {
       "type": "oil",
@@ -180,7 +182,8 @@
       "state": "LOM",
       "cbsa": "098031",
       "county": "098",
-      "detail_en": "in service since 2005, E. On"
+      "detail_en": "in service since 2005, E. On",
+      "detail_ko": "2005년 가동, E. On"
     },
     {
       "type": "gas_plant",
@@ -217,7 +220,8 @@
       "state": "LOM",
       "cbsa": "020030",
       "county": "020",
-      "detail_en": "in service since 2013, E On"
+      "detail_en": "in service since 2013, E On",
+      "detail_ko": "2013년 가동, E On"
     },
     {
       "type": "gas_plant",
@@ -230,7 +234,8 @@
       "state": "LIG",
       "cbsa": "009056",
       "county": "009",
-      "detail_en": "in service since 2007, Tirreno Power"
+      "detail_en": "in service since 2007, Tirreno Power",
+      "detail_ko": "2007년 가동, Tirreno Power"
     },
     {
       "type": "coal_plant",
@@ -243,7 +248,8 @@
       "state": "LIG",
       "cbsa": "011015",
       "county": "011",
-      "detail_en": "in service since 1967, Enel SpA"
+      "detail_en": "in service since 1967, Enel SpA",
+      "detail_ko": "1967년 가동, Enel SpA"
     },
     {
       "type": "oil",
@@ -304,7 +310,8 @@
       "state": "VEN",
       "cbsa": "029041",
       "county": "029",
-      "detail_en": "in service since 2004, Edipower"
+      "detail_en": "in service since 2004, Edipower",
+      "detail_ko": "2004년 가동, Edipower"
     },
     {
       "type": "gas_plant",
@@ -365,7 +372,8 @@
       "state": "VEN",
       "cbsa": "027042",
       "county": "027",
-      "detail_en": "in service since 1971, Enel SpA"
+      "detail_en": "in service since 1971, Enel SpA",
+      "detail_ko": "1971년 가동, Enel SpA"
     },
     {
       "type": "gas_plant",
@@ -378,7 +386,8 @@
       "state": "LOM",
       "cbsa": "015146",
       "county": "015",
-      "detail_en": "in service since 2000, Enipower"
+      "detail_en": "in service since 2000, Enipower",
+      "detail_ko": "2000년 가동, Enipower"
     },
     {
       "type": "gas_plant",
@@ -427,7 +436,8 @@
       "state": "ABR",
       "cbsa": "069022",
       "county": "069",
-      "detail_en": "in service since 2004, A2A"
+      "detail_en": "in service since 2004, A2A",
+      "detail_ko": "2004년 가동, A2A"
     },
     {
       "type": "gas_plant",
@@ -452,7 +462,8 @@
       "state": "CAL",
       "cbsa": "078045",
       "county": "078",
-      "detail_en": "in service since 2006, Edison"
+      "detail_en": "in service since 2006, Edison",
+      "detail_ko": "2006년 가동, Edison"
     },
     {
       "type": "gas_plant",
@@ -465,7 +476,8 @@
       "state": "EMR",
       "cbsa": "033032",
       "county": "033",
-      "detail_en": "in service since 2006, Edipower"
+      "detail_en": "in service since 2006, Edipower",
+      "detail_ko": "2006년 가동, Edipower"
     },
     {
       "type": "gas_plant",
@@ -490,7 +502,8 @@
       "state": "LOM",
       "cbsa": "098031",
       "county": "098",
-      "detail_en": "in service since 2011, Ansalado Energia"
+      "detail_en": "in service since 2011, Ansalado Energia",
+      "detail_ko": "2011년 가동, Ansalado Energia"
     },
     {
       "type": "gas_plant",
@@ -503,7 +516,8 @@
       "state": "PUG",
       "cbsa": "072006",
       "county": "072",
-      "detail_en": "in service since 2010, Sorgenia"
+      "detail_en": "in service since 2010, Sorgenia",
+      "detail_ko": "2010년 가동, Sorgenia"
     },
     {
       "type": "gas_plant",
@@ -528,7 +542,8 @@
       "state": "FVG",
       "cbsa": "030129",
       "county": "030",
-      "detail_en": "in service since 2006, Edison"
+      "detail_en": "in service since 2006, Edison",
+      "detail_ko": "2006년 가동, Edison"
     },
     {
       "type": "gas_plant",
@@ -553,7 +568,8 @@
       "state": "MOL",
       "cbsa": "070006",
       "county": "070",
-      "detail_en": "in service since 2006"
+      "detail_en": "in service since 2006",
+      "detail_ko": "2006년 가동"
     },
     {
       "type": "gas_plant",
@@ -602,7 +618,8 @@
       "state": "VEN",
       "cbsa": "027042",
       "county": "027",
-      "detail_en": "in service since 1992"
+      "detail_en": "in service since 1992",
+      "detail_ko": "1992년 가동"
     },
     {
       "type": "gas_plant",
@@ -615,7 +632,8 @@
       "state": "EMR",
       "cbsa": "039014",
       "county": "039",
-      "detail_en": "in service since 2002, ENEL"
+      "detail_en": "in service since 2002, ENEL",
+      "detail_ko": "2002년 가동, ENEL"
     },
     {
       "type": "gas_plant",
@@ -652,7 +670,8 @@
       "state": "PUG",
       "cbsa": "074001",
       "county": "074",
-      "detail_en": "in service since 1974, Edipower SpA"
+      "detail_en": "in service since 1974, Edipower SpA",
+      "detail_ko": "1974년 가동, Edipower SpA"
     },
     {
       "type": "coal_plant",
@@ -665,7 +684,8 @@
       "state": "SAR",
       "cbsa": "090064",
       "county": "090",
-      "detail_en": "in service since 1992, E.On Produzione SpA"
+      "detail_en": "in service since 1992, E.On Produzione SpA",
+      "detail_ko": "1992년 가동, E.On Produzione SpA"
     },
     {
       "type": "gas_plant",
@@ -678,7 +698,8 @@
       "state": "SAR",
       "cbsa": "092009",
       "county": "092",
-      "detail_en": "in service since 2000, Saras SpA"
+      "detail_en": "in service since 2000, Saras SpA",
+      "detail_ko": "2000년 가동, Saras SpA"
     },
     {
       "type": "hydro",
@@ -703,7 +724,8 @@
       "state": "SIC",
       "cbsa": "089017",
       "county": "089",
-      "detail_en": "in service since 1998"
+      "detail_en": "in service since 1998",
+      "detail_ko": "1998년 가동"
     },
     {
       "type": "hydro",
@@ -764,7 +786,8 @@
       "state": "CAM",
       "cbsa": "061022",
       "county": "061",
-      "detail_en": "in service since 2007"
+      "detail_en": "in service since 2007",
+      "detail_ko": "2007년 가동"
     },
     {
       "type": "gas_plant",
@@ -789,7 +812,8 @@
       "state": "CAM",
       "cbsa": "063049",
       "county": "063",
-      "detail_en": "in service since 2009, Tirreno"
+      "detail_en": "in service since 2009, Tirreno",
+      "detail_ko": "2009년 가동, Tirreno"
     },
     {
       "type": "hydro",
@@ -826,7 +850,8 @@
       "state": "SAR",
       "cbsa": "111009",
       "county": "111",
-      "detail_en": "in service since 1997, Enel SpA"
+      "detail_en": "in service since 1997, Enel SpA",
+      "detail_ko": "1997년 가동, Enel SpA"
     },
     {
       "type": "coal_plant",
@@ -839,7 +864,8 @@
       "state": "FVG",
       "cbsa": "031007",
       "county": "031",
-      "detail_en": "in service since 1968, A2A Spa"
+      "detail_en": "in service since 1968, A2A Spa",
+      "detail_ko": "1968년 가동, A2A Spa"
     },
     {
       "type": "hydro",
@@ -864,7 +890,8 @@
       "state": "SAR",
       "cbsa": "111009",
       "county": "111",
-      "detail_en": "in service since 1973, ENEL"
+      "detail_en": "in service since 1973, ENEL",
+      "detail_ko": "1973년 가동, ENEL"
     },
     {
       "type": "oil",
@@ -877,7 +904,8 @@
       "state": "TOS",
       "cbsa": "049009",
       "county": "049",
-      "detail_en": "in service since 1965, ENEL"
+      "detail_en": "in service since 1965, ENEL",
+      "detail_ko": "1965년 가동, ENEL"
     },
     {
       "type": "hydro",
@@ -1046,7 +1074,8 @@
       "state": "UMB",
       "cbsa": "054039",
       "county": "054",
-      "detail_en": "in service since 1990, Enel SpA"
+      "detail_en": "in service since 1990, Enel SpA",
+      "detail_ko": "1990년 가동, Enel SpA"
     },
     {
       "type": "hydro",
@@ -1203,7 +1232,8 @@
       "state": "TOS",
       "cbsa": "053011",
       "county": "053",
-      "detail_en": "in service since 1981"
+      "detail_en": "in service since 1981",
+      "detail_ko": "1981년 가동"
     },
     {
       "type": "hydro",
@@ -1300,7 +1330,8 @@
       "state": "TOS",
       "cbsa": "052032",
       "county": "052",
-      "detail_en": "in service since 2002"
+      "detail_en": "in service since 2002",
+      "detail_ko": "2002년 가동"
     },
     {
       "type": "solar",
@@ -1325,7 +1356,8 @@
       "state": "TOS",
       "cbsa": "052032",
       "county": "052",
-      "detail_en": "in service since 1995"
+      "detail_en": "in service since 1995",
+      "detail_ko": "1995년 가동"
     },
     {
       "type": "geothermal",
@@ -1338,7 +1370,8 @@
       "state": "TOS",
       "cbsa": "050026",
       "county": "050",
-      "detail_en": "in service since 2002"
+      "detail_en": "in service since 2002",
+      "detail_ko": "2002년 가동"
     },
     {
       "type": "solar",
@@ -1399,7 +1432,8 @@
       "state": "TOS",
       "cbsa": "053011",
       "county": "053",
-      "detail_en": "in service since 1998"
+      "detail_en": "in service since 1998",
+      "detail_ko": "1998년 가동"
     },
     {
       "type": "geothermal",
@@ -1412,7 +1446,8 @@
       "state": "TOS",
       "cbsa": "052032",
       "county": "052",
-      "detail_en": "in service since 2005"
+      "detail_en": "in service since 2005",
+      "detail_ko": "2005년 가동"
     },
     {
       "type": "geothermal",
@@ -1425,7 +1460,8 @@
       "state": "TOS",
       "cbsa": "052032",
       "county": "052",
-      "detail_en": "in service since 2002"
+      "detail_en": "in service since 2002",
+      "detail_ko": "2002년 가동"
     },
     {
       "type": "solar",
@@ -1582,7 +1618,8 @@
       "state": "TOS",
       "cbsa": "050026",
       "county": "050",
-      "detail_en": "in service since 1981"
+      "detail_en": "in service since 1981",
+      "detail_ko": "1981년 가동"
     },
     {
       "type": "geothermal",
@@ -1595,7 +1632,8 @@
       "state": "TOS",
       "cbsa": "052032",
       "county": "052",
-      "detail_en": "in service since 1996"
+      "detail_en": "in service since 1996",
+      "detail_ko": "1996년 가동"
     },
     {
       "type": "geothermal",
@@ -1608,7 +1646,8 @@
       "state": "TOS",
       "cbsa": "052032",
       "county": "052",
-      "detail_en": "in service since 1990"
+      "detail_en": "in service since 1990",
+      "detail_ko": "1990년 가동"
     },
     {
       "type": "geothermal",
@@ -1621,7 +1660,8 @@
       "state": "TOS",
       "cbsa": "052032",
       "county": "052",
-      "detail_en": "in service since 1991"
+      "detail_en": "in service since 1991",
+      "detail_ko": "1991년 가동"
     },
     {
       "type": "geothermal",
@@ -1634,7 +1674,8 @@
       "state": "TOS",
       "cbsa": "052032",
       "county": "052",
-      "detail_en": "in service since 1996"
+      "detail_en": "in service since 1996",
+      "detail_ko": "1996년 가동"
     },
     {
       "type": "geothermal",
@@ -1647,7 +1688,8 @@
       "state": "TOS",
       "cbsa": "052032",
       "county": "052",
-      "detail_en": "in service since 2009"
+      "detail_en": "in service since 2009",
+      "detail_ko": "2009년 가동"
     },
     {
       "type": "geothermal",
@@ -1660,7 +1702,8 @@
       "state": "TOS",
       "cbsa": "052032",
       "county": "052",
-      "detail_en": "in service since 2003"
+      "detail_en": "in service since 2003",
+      "detail_ko": "2003년 가동"
     },
     {
       "type": "solar",
@@ -1709,7 +1752,8 @@
       "state": "TOS",
       "cbsa": "053011",
       "county": "053",
-      "detail_en": "in service since 1998"
+      "detail_en": "in service since 1998",
+      "detail_ko": "1998년 가동"
     },
     {
       "type": "geothermal",
@@ -1722,7 +1766,8 @@
       "state": "TOS",
       "cbsa": "053011",
       "county": "053",
-      "detail_en": "in service since 1998"
+      "detail_en": "in service since 1998",
+      "detail_ko": "1998년 가동"
     },
     {
       "type": "geothermal",
@@ -1735,7 +1780,8 @@
       "state": "TOS",
       "cbsa": "053011",
       "county": "053",
-      "detail_en": "in service since 1997"
+      "detail_en": "in service since 1997",
+      "detail_ko": "1997년 가동"
     },
     {
       "type": "geothermal",
@@ -1748,7 +1794,8 @@
       "state": "TOS",
       "cbsa": "053011",
       "county": "053",
-      "detail_en": "in service since 2002"
+      "detail_en": "in service since 2002",
+      "detail_ko": "2002년 가동"
     },
     {
       "type": "geothermal",
@@ -1761,7 +1808,8 @@
       "state": "TOS",
       "cbsa": "052032",
       "county": "052",
-      "detail_en": "in service since 1999"
+      "detail_en": "in service since 1999",
+      "detail_ko": "1999년 가동"
     },
     {
       "type": "geothermal",
@@ -1774,7 +1822,8 @@
       "state": "TOS",
       "cbsa": "052032",
       "county": "052",
-      "detail_en": "in service since 2002"
+      "detail_en": "in service since 2002",
+      "detail_ko": "2002년 가동"
     },
     {
       "type": "geothermal",
@@ -1787,7 +1836,8 @@
       "state": "TOS",
       "cbsa": "052032",
       "county": "052",
-      "detail_en": "in service since 1987"
+      "detail_en": "in service since 1987",
+      "detail_ko": "1987년 가동"
     },
     {
       "type": "geothermal",
@@ -1800,7 +1850,8 @@
       "state": "TOS",
       "cbsa": "052032",
       "county": "052",
-      "detail_en": "in service since 1986"
+      "detail_en": "in service since 1986",
+      "detail_ko": "1986년 가동"
     },
     {
       "type": "geothermal",
@@ -1813,7 +1864,8 @@
       "state": "TOS",
       "cbsa": "052032",
       "county": "052",
-      "detail_en": "in service since 1998"
+      "detail_en": "in service since 1998",
+      "detail_ko": "1998년 가동"
     },
     {
       "type": "geothermal",
@@ -1826,7 +1878,8 @@
       "state": "TOS",
       "cbsa": "052032",
       "county": "052",
-      "detail_en": "in service since 2002"
+      "detail_en": "in service since 2002",
+      "detail_ko": "2002년 가동"
     },
     {
       "type": "geothermal",
@@ -1839,7 +1892,8 @@
       "state": "TOS",
       "cbsa": "052032",
       "county": "052",
-      "detail_en": "in service since 2010"
+      "detail_en": "in service since 2010",
+      "detail_ko": "2010년 가동"
     },
     {
       "type": "geothermal",
@@ -1852,7 +1906,8 @@
       "state": "TOS",
       "cbsa": "050026",
       "county": "050",
-      "detail_en": "in service since 1994"
+      "detail_en": "in service since 1994",
+      "detail_ko": "1994년 가동"
     },
     {
       "type": "geothermal",
@@ -1865,7 +1920,8 @@
       "state": "TOS",
       "cbsa": "050026",
       "county": "050",
-      "detail_en": "in service since 1997"
+      "detail_en": "in service since 1997",
+      "detail_ko": "1997년 가동"
     },
     {
       "type": "geothermal",
@@ -1878,7 +1934,8 @@
       "state": "TOS",
       "cbsa": "050026",
       "county": "050",
-      "detail_en": "in service since 1997"
+      "detail_en": "in service since 1997",
+      "detail_ko": "1997년 가동"
     },
     {
       "type": "geothermal",
@@ -1891,7 +1948,8 @@
       "state": "TOS",
       "cbsa": "052032",
       "county": "052",
-      "detail_en": "in service since 2005"
+      "detail_en": "in service since 2005",
+      "detail_ko": "2005년 가동"
     },
     {
       "type": "geothermal",
@@ -1904,7 +1962,8 @@
       "state": "TOS",
       "cbsa": "052032",
       "county": "052",
-      "detail_en": "in service since 1996"
+      "detail_en": "in service since 1996",
+      "detail_ko": "1996년 가동"
     },
     {
       "type": "geothermal",
@@ -1917,7 +1976,8 @@
       "state": "TOS",
       "cbsa": "052032",
       "county": "052",
-      "detail_en": "in service since 2000"
+      "detail_en": "in service since 2000",
+      "detail_ko": "2000년 가동"
     },
     {
       "type": "geothermal",
@@ -1930,7 +1990,8 @@
       "state": "TOS",
       "cbsa": "050026",
       "county": "050",
-      "detail_en": "in service since 2002"
+      "detail_en": "in service since 2002",
+      "detail_ko": "2002년 가동"
     },
     {
       "type": "geothermal",
@@ -1943,7 +2004,8 @@
       "state": "TOS",
       "cbsa": "052032",
       "county": "052",
-      "detail_en": "in service since 2002"
+      "detail_en": "in service since 2002",
+      "detail_ko": "2002년 가동"
     }
   ],
   "summary": {
