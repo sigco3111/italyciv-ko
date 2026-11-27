@@ -3,7 +3,7 @@ import { esc, popShort } from "../format.js";
 import { icon } from "../ui/icon.js";
 import { t } from "../i18n.js";
 
-const norm = (s) => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+const norm = (s) => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").normalize("NFC").toLowerCase().replace(/[^a-z0-9가-힣]+/g, " ").trim();
 const MAX = 8;
 
 /**
