@@ -33,8 +33,8 @@ function countOf(cities, key) {
 function rankBadge(rank, of, label, tip) {
   if (rank == null) return "";
   const tier = rank <= 10 ? "gold" : rank <= 30 ? "silver" : "bronze";
-  return `<div class="cv-rank ${tier}" title="${esc(tip || tr(`${label}: ${rank}ª su ${of} province (1 = la più alta)`, `${label}: #${rank} of ${of} provinces (1 = highest)`))}">
-    <span class="cv-medal">${tr(`${rank}ª`, `#${rank}`)}</span><span class="cv-rank-l">${esc(label)}</span></div>`;
+  return `<div class="cv-rank ${tier}" title="${esc(tip || tr(`${label}: ${rank}ª su ${of} province (1 = la più alta)`, `${label}: #${rank} of ${of} provinces (1 = highest)`, `${label}: ${of}개 현 중 ${rank}위 (1 = 가장 높음)`))}">
+    <span class="cv-medal">${tr(`${rank}ª`, `#${rank}`, `${rank}위`)}</span><span class="cv-rank-l">${esc(label)}</span></div>`;
 }
 
 // --- header --------------------------------------------------------------------------------------------------------
@@ -47,7 +47,7 @@ function header(m) {
     : `<span class="chip">${esc(s.abbr)}</span>`)).join("");
   const g = Number.isFinite(c.growth) ? c.growth : null;
   const yrs = Array.isArray(c.growth_years) ? c.growth_years : null;
-  const growth = g == null ? "" : `<span class="cv-growth ${g >= 0 ? "good" : "bad"}" title="${tr(`Variazione dei residenti ${yrs ? `${yrs[0]}–${yrs[1]}` : ""} (ISTAT, 1° gennaio). Italia: ${signed(n.growth, 2)}`, `Population change ${yrs ? `${yrs[0]}–${yrs[1]}` : ""} (ISTAT, 1 January). Italy: ${signed(n.growth, 2)}`)}">${g >= 0 ? "▲" : "▼"} ${dec(Math.abs(g * 100), 2)}%${yrs ? ` <small>${tr("dal", "since")} ${yrs[0]}</small>` : ""}</span>`;
+  const growth = g == null ? "" : `<span class="cv-growth ${g >= 0 ? "good" : "bad"}" title="${tr(`Variazione dei residenti ${yrs ? `${yrs[0]}–${yrs[1]}` : ""} (ISTAT, 1° gennaio). Italia: ${signed(n.growth, 2)}`, `Population change ${yrs ? `${yrs[0]}–${yrs[1]}` : ""} (ISTAT, 1 January). Italy: ${signed(n.growth, 2)}`, `주민 증감 ${yrs ? `${yrs[0]}–${yrs[1]}` : ""} (ISTAT, 1월 1일 기준). 이탈리아: ${signed(n.growth, 2)}`)}">${g >= 0 ? "▲" : "▼"} ${dec(Math.abs(g * 100), 2)}%${yrs ? ` <small>${tr("dal", "since")} ${yrs[0]}</small>` : ""}</span>`;
   const r = c.ranks || {};
   const N = (k) => countOf(cities, k);
   return `
@@ -60,7 +60,7 @@ function header(m) {
       <div class="cv-crest" aria-hidden="true"><span>${esc(popShort(c.population))}</span></div>
       <div class="cv-tt">
         <h2 class="cv-name" tabindex="-1">${isCapital(c) ? `<span class="cv-cap" title="${tr("Capitale", "Capital")}">★</span> ` : ""}${esc(c.name)}</h2>
-        <div class="cv-full">${esc(c.full || "")}${c.capoluogo_population ? tr(` · comune capoluogo: ${int(c.capoluogo_population)} abitanti`, ` · capital municipality: ${int(c.capoluogo_population)} people`) : ""}</div>
+        <div class="cv-full">${esc(c.full || "")}${c.capoluogo_population ? tr(` · comune capoluogo: ${int(c.capoluogo_population)} abitanti`, ` · capital municipality: ${int(c.capoluogo_population)} people`, ` · 주도 시: 주민 ${int(c.capoluogo_population)}명`) : ""}</div>
         <div class="cv-typeslot" data-ctype></div>
         ${chips ? `<div class="chips">${chips}</div>` : ""}
       </div>
@@ -70,11 +70,11 @@ function header(m) {
       <div class="cv-big"><span class="lbl">${icon("y-gold", "💰", { size: 13 })} ${tr("Reddito disponibile", "Disposable income")}</span><b>${money(c.yields?.gold)}</b>${
         c.median_income != null ? `<span class="cv-sub">${dollars(c.median_income)} ${tr("a persona", "per person")}</span>` : ""}</div>
     </div>
-    <div class="cv-ranks" aria-label="${tr(`Posizione tra ${cities.length} province`, `Ranks among ${cities.length} provinces`)}">
+    <div class="cv-ranks" aria-label="${tr(`Posizione tra ${cities.length} province`, `Ranks among ${cities.length} provinces`, `${cities.length}개 현 중 순위`)}">
       ${rankBadge(r.population, N("population"), tr("Popolazione", "Population"))}
       ${rankBadge(r.gold, N("gold"), tr("Reddito totale", "Total income"))}
       ${rankBadge(r.gdp_per_capita, N("gdp_per_capita"), tr("Reddito a persona", "Income per person"))}
-      ${rankBadge(r.growth, N("growth"), tr("Crescita", "Growth"), r.growth != null ? tr(`Crescita: ${r.growth}ª su ${N("growth")} (1 = la più veloce)`, `Growth: #${r.growth} of ${N("growth")} (1 = fastest)`) : "")}
+      ${rankBadge(r.growth, N("growth"), tr("Crescita", "Growth"), r.growth != null ? tr(`Crescita: ${r.growth}ª su ${N("growth")} (1 = la più veloce)`, `Growth: #${r.growth} of ${N("growth")} (1 = fastest)`, `증가율: ${N("growth")}곳 중 ${r.growth}위 (1 = 가장 빠름)`) : "")}
     </div>
   </header>
   <nav class="cv-tabs" aria-label="${tr("Sezioni della vista città", "City View sections")}">
@@ -98,8 +98,10 @@ function citizens(m) {
         ? `. Insieme i ${m.tiles.length} esagoni contano circa ${compact(m.residentsSum)} persone secondo questa stima` : ""}.`,
       `On the map each hex of the province shows <b>≈ residents</b> (density × hex area, an estimate) and its
        <b>main land use</b> (estimated from relief: see the Almanac)${m.residentsSum > 0
-        ? `. Together the ${m.tiles.length} hexes hold about ${compact(m.residentsSum)} people by that estimate` : ""}.`)
-    : tr(`Questa provincia sta in un solo esagono (circa ${compact(m.hexArea)} km²), mostrato con la sua città.`, `This province fits inside one hex (about ${compact(m.hexArea)} km²), shown with its city.`);
+        ? `. Together the ${m.tiles.length} hexes hold about ${compact(m.residentsSum)} people by that estimate` : ""}.`, `지도에서 이 현의 각 육각형은 <b>대략의 주민 수</b>(밀도 × 육각형 면적, 추정치)와 주요
+       <b>토지 이용</b>(지형으로 추정: 알마낙 참고)을 보여줍니다${m.residentsSum > 0
+        ? `. 이 추정으로 ${m.tiles.length}개 육각형에 약 ${compact(m.residentsSum)}명이 삽니다` : ""}.`)
+    : tr(`Questa provincia sta in un solo esagono (circa ${compact(m.hexArea)} km²), mostrato con la sua città.`, `This province fits inside one hex (about ${compact(m.hexArea)} km²), shown with its city.`, `이 현은 육각형 하나(약 ${compact(m.hexArea)} km²)에 들어가며, 도시와 함께 표시됩니다.`);
   return `
   <section class="cv-sec" id="cv-citizens" data-sec="citizens" aria-labelledby="cv-h-citizens">
     <h3 id="cv-h-citizens">${icon("pop", "👥", { size: 15 })}${tr("Abitanti", "Citizens")}</h3>
@@ -137,7 +139,7 @@ function yieldsSec(m) {
     return `<div class="cv-yield" style="--yc:${esc(y.color)}" title="${esc(y.label)}: ${esc(y.description || "")}">
       <div class="ico">${glyph(y, 20)}</div><div class="val">${yieldValue(y, v)}</div>
       <div class="lbl">${esc(y.label)}</div>
-      ${rk != null ? `<div class="rk">${tr(`${rk}ª`, `#${rk}`)} <small>${tr("su", "of")} ${countOf(cities, y.key)}</small></div>` : ""}
+      ${rk != null ? `<div class="rk">${tr(`${rk}ª`, `#${rk}`, `${rk}위`)} <small>${tr("su", "of")} ${countOf(cities, y.key)}</small></div>` : ""}
       ${perTxt ? `<div class="rk"><small>${esc(perTxt)}<br>${esc(nTxt)}</small></div>` : ""}</div>`;
   }).join("");
   return `
@@ -145,7 +147,8 @@ function yieldsSec(m) {
     <h3 id="cv-h-yields">${icon("y-gold", "💰", { size: 15 })}${tr("Rese", "Yields")}</h3>
     <div class="cv-yields">${tiles}</div>
     <p class="cv-note">${tr(`Posizione tra le ${cities.length} province. Ogni resa è un conteggio reale costruito da un tasso provinciale
-    per la popolazione: l'Almanacco (pagina «Rese») spiega quale.`, `Rank among the ${cities.length} provinces. Each yield is a real count built from a provincial rate times the population: the Almanac (page “Yields”) says which.`)}</p>
+    per la popolazione: l'Almanacco (pagina «Rese») spiega quale.`, `Rank among the ${cities.length} provinces. Each yield is a real count built from a provincial rate times the population: the Almanac (page “Yields”) says which.`, `${cities.length}개 현 중 순위. 각 산출물은 현 단위 비율에 인구를 곱해 만든 실제 개수입니다:
+    어떤 비율인지는 알마낙(「산출물」 페이지)에 나와 있습니다.`)}</p>
   </section>`;
 }
 
@@ -199,7 +202,7 @@ export function indicatorsHtml(m, data) {
       const cls = s.v == null || s.it == null || better == null || Math.abs(s.v / s.it - 1) < 0.03 ? "" : better ? "good" : "bad";
       return `<div class="cv-stat" title="${esc(f.description || "")}">
         <div class="cv-stat-top"><span class="sl">${esc(f.label)}${f.unit ? ` <small class="muted">${esc(f.unit)}</small>` : ""}</span>
-          <span class="sv"><b class="${cls}">${fmtField(f, s.v)}</b><small>${tr("Italia", "Italy")} ${fmtField(f, s.it)}${s.rank ? tr(` · ${s.rank}ª su ${s.of}`, ` · #${s.rank} of ${s.of}`) : ""}</small></span></div>
+          <span class="sv"><b class="${cls}">${fmtField(f, s.v)}</b><small>${tr("Italia", "Italy")} ${fmtField(f, s.it)}${s.rank ? tr(` · ${s.rank}ª su ${s.of}`, ` · #${s.rank} of ${s.of}`, ` · ${s.of}곳 중 ${s.rank}위`) : ""}</small></span></div>
       </div>`;
     }).join("");
     return `<h4 class="cv-h4">${esc(title)}</h4><div class="cv-stats">${rows}</div>`;
@@ -263,7 +266,7 @@ export function compareTable(m, set = "size") {
   return `<div class="cv-cmp" role="table" aria-label="${esc(m.city.name)} ${tr("e le province simili", "and its peers")}">
     <div class="cv-cmp-r cv-cmp-h" role="row"><span role="columnheader">${tr("Città", "City")}</span>${cols.map(([l]) => `<span role="columnheader">${esc(l)}</span>`).join("")}</div>
     ${rows.map((c, k) => `<div class="cv-cmp-r${k === 0 ? " me" : ""}" role="row">
-      <span role="cell">${k === 0 ? `<b class="cv-cmp-n">${esc(c.name)}</b>` : `<button type="button" class="cv-cmp-n" data-peer="${esc(c.id)}" title="${tr(`Apri ${esc(c.full || c.name)} nella vista città`, `Open ${esc(c.full || c.name)} in the City View`)}">${esc(c.name)}</button>`}<small>${esc((c.states || []).join("–"))}</small></span>
+      <span role="cell">${k === 0 ? `<b class="cv-cmp-n">${esc(c.name)}</b>` : `<button type="button" class="cv-cmp-n" data-peer="${esc(c.id)}" title="${tr(`Apri ${esc(c.full || c.name)} nella vista città`, `Open ${esc(c.full || c.name)} in the City View`, `도시 보기에서 ${esc(c.full || c.name)} 열기`)}">${esc(c.name)}</button>`}<small>${esc((c.states || []).join("–"))}</small></span>
       ${cols.map(([, f, fmt], j) => {
         const v = f(c);
         const col = v != null && v < 0 ? "#f08a6a" : k === 0 ? "#ecd08e" : "#8fa6bd";
@@ -277,7 +280,7 @@ function compare(m) {
   return `
   <section class="cv-sec" id="cv-compare" data-sec="compare" aria-labelledby="cv-h-compare">
     <h3 id="cv-h-compare">${icon("l-people", "⚖️", { size: 15 })}${tr("Confronta", "Compare")}</h3>
-    <p class="cv-lead">${tr(`Le ${m.peers.length} province più simili per popolazione. Clicca per aprirne una.`, `The ${m.peers.length} provinces closest in population. Click one to open it.`)}</p>
+    <p class="cv-lead">${tr(`Le ${m.peers.length} province più simili per popolazione. Clicca per aprirne una.`, `The ${m.peers.length} provinces closest in population. Click one to open it.`, `인구가 가장 비슷한 현 ${m.peers.length}곳. 클릭하면 열립니다.`)}</p>
     <div class="cv-seg" role="group" aria-label="${tr("Misure", "Metrics")}">
       <button type="button" data-set="size" aria-pressed="true">${tr("Dimensione e reddito", "Size &amp; income")}</button>
       <button type="button" data-set="housing" aria-pressed="false">${tr("Casa e lavoro", "Housing &amp; jobs")}</button>
@@ -289,7 +292,8 @@ function compare(m) {
 function footer(m) {
   const nat = m.nation;
   return `<div class="cv-foot">${tr(`Fonti: ${esc(nat.vintage)}; centrali WRI Global Power Plant Database. Le posizioni sono tra le
-    ${m.cityList.length} province (ogni «città» è la provincia del suo capoluogo).`, `Sources: ${esc(nat.vintage)}; power plants from the WRI Global Power Plant Database. Ranks are among the ${m.cityList.length} provinces (each “city” is its capital's province).`)}
+    ${m.cityList.length} province (ogni «città» è la provincia del suo capoluogo).`, `Sources: ${esc(nat.vintage)}; power plants from the WRI Global Power Plant Database. Ranks are among the ${m.cityList.length} provinces (each “city” is its capital's province).`, `출처: ${esc(nat.vintage)}; 발전소는 WRI Global Power Plant Database. 순위는
+    ${m.cityList.length}개 현 기준입니다(각 「도시」는 주도가 속한 현).`)}
     <a href="#" data-pedia>${tr("Almanacco", "Almanac")} ›</a></div>`;
 }
 

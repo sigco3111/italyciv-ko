@@ -65,7 +65,7 @@ export function initSearch(opts) {
 
   function render() {
     if (!results.length) {
-      box.innerHTML = input.value.trim() ? `<div class="sr-empty">${t(`Nessuna città o regione corrisponde a «${esc(input.value.trim())}»`, `No city or region matches “${esc(input.value.trim())}”`)}</div>` : "";
+      box.innerHTML = input.value.trim() ? `<div class="sr-empty">${t(`Nessuna città o regione corrisponde a «${esc(input.value.trim())}»`, `No city or region matches “${esc(input.value.trim())}”`, `「${esc(input.value.trim())}」와(과) 일치하는 도시나 지역이 없습니다`)}</div>` : "";
       box.hidden = !input.value.trim();
       input.setAttribute("aria-expanded", String(!box.hidden));
       input.removeAttribute("aria-activedescendant");

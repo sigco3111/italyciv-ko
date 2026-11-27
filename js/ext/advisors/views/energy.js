@@ -18,7 +18,7 @@ export function mount(ctx) {
   const { app, data, el, link } = ctx;
   const res = app.data.resources;
   if (!res) {
-    el.innerHTML = tr(`<p class="adv-empty pad">Manca resources.json: non c'è niente da mostrare.</p>`, `<p class="adv-empty pad">resources.json is not built, so there is nothing to show here.</p>`);
+    el.innerHTML = tr(`<p class="adv-empty pad">Manca resources.json: non c'è niente da mostrare.</p>`, `<p class="adv-empty pad">resources.json is not built, so there is nothing to show here.</p>`, `<p class="adv-empty pad">resources.json이 만들어지지 않아 보여줄 내용이 없습니다.</p>`);
     return {};
   }
   const types = res.types;
@@ -43,9 +43,9 @@ export function mount(ctx) {
   const sites = mwTypes.reduce((a, t) => a + (nat[t.id]?.count || 0), 0);
   const top = el.appendChild(document.createElement("div"));
   top.innerHTML = tiles([
-    { label: tr("Potenza sulla mappa", "Mapped power"), value: mw(totalMW), sub: tr(`${int(sites)} impianti`, `${int(sites)} sites`) },
-    { label: tr("Idroelettrico", "Hydro"), value: mw(nat.hydro?.value || 0), sub: tr(`${int(nat.hydro?.count || 0)} centrali ≥ 100 MW`, `${int(nat.hydro?.count || 0)} plants ≥ 100 MW`) },
-    { label: "Gas", value: mw(nat.gas_plant?.value || 0), sub: tr(`${int(nat.gas_plant?.count || 0)} centrali ≥ 400 MW`, `${int(nat.gas_plant?.count || 0)} plants ≥ 400 MW`) },
+    { label: tr("Potenza sulla mappa", "Mapped power"), value: mw(totalMW), sub: tr(`${int(sites)} impianti`, `${int(sites)} sites`, `발전소 ${int(sites)}곳`) },
+    { label: tr("Idroelettrico", "Hydro"), value: mw(nat.hydro?.value || 0), sub: tr(`${int(nat.hydro?.count || 0)} centrali ≥ 100 MW`, `${int(nat.hydro?.count || 0)} plants ≥ 100 MW`, `100 MW 이상 수력발전소 ${int(nat.hydro?.count || 0)}곳`) },
+    { label: "Gas", value: mw(nat.gas_plant?.value || 0), sub: tr(`${int(nat.gas_plant?.count || 0)} centrali ≥ 400 MW`, `${int(nat.gas_plant?.count || 0)} plants ≥ 400 MW`, `400 MW 이상 가스발전소 ${int(nat.gas_plant?.count || 0)}곳`) },
   ]) + `<p class="adv-callout">${esc(res.summary?.note || tr("Totali dei soli impianti sulla mappa.", "Totals of the mapped sites only."))}</p>`;
 
   // --- national mix ---------------------------------------------------------------------------------------------
@@ -65,7 +65,7 @@ export function mount(ctx) {
   };
   shareBar(mixBody, { parts: mixParts, legend: false, onHover: mixHover, onClick: (p) => solo(p.key) });
   const mixBars = barList(mixBody, {
-    rows: mixParts.map((p) => ({ ...p, sub: tr(`${int(nat[p.key]?.count || 0)} impianti`, `${int(nat[p.key]?.count || 0)} sites`) })),
+    rows: mixParts.map((p) => ({ ...p, sub: tr(`${int(nat[p.key]?.count || 0)} impianti`, `${int(nat[p.key]?.count || 0)} sites`, `발전소 ${int(nat[p.key]?.count || 0)}곳`) })),
     onHover: mixHover, onClick: (p) => solo(p.key), ariaLabel: tr("Potenza mappata per tipo", "Mapped capacity by type"),
   });
 
@@ -82,7 +82,7 @@ export function mount(ctx) {
   const quick = document.createElement("div");
   quick.className = "adv-row";
   quick.innerHTML = groups.map((g) => `<button type="button" class="adv-mini" data-g="${g.id}">${esc(g.label)}</button>`).join("") +
-    tr(`<button type="button" class="adv-mini" data-g="all">Tutti</button><button type="button" class="adv-mini" data-g="none">Nessuno</button>`, `<button type="button" class="adv-mini" data-g="all">All</button><button type="button" class="adv-mini" data-g="none">None</button>`);
+    tr(`<button type="button" class="adv-mini" data-g="all">Tutti</button><button type="button" class="adv-mini" data-g="none">Nessuno</button>`, `<button type="button" class="adv-mini" data-g="all">All</button><button type="button" class="adv-mini" data-g="none">None</button>`, `<button type="button" class="adv-mini" data-g="all">전체</button><button type="button" class="adv-mini" data-g="none">해제</button>`);
   fBody.appendChild(quick);
   quick.addEventListener("click", (e) => {
     const g = e.target.closest("[data-g]")?.dataset.g;
@@ -164,7 +164,7 @@ export function mount(ctx) {
     onClick: (x) => setState(st.state === x.row.key ? null : x.row.key, true),
   });
   const noPower = states.filter((s) => !(s.energy?.total > 0)).map((s) => s.abbr);
-  if (noPower.length) sBody.insertAdjacentHTML("beforeend", tr(`<p class="adv-note">Nessun impianto mappato: ${esc(noPower.join(", "))}.</p>`, `<p class="adv-note">No mapped power site: ${esc(noPower.join(", "))}.</p>`));
+  if (noPower.length) sBody.insertAdjacentHTML("beforeend", tr(`<p class="adv-note">Nessun impianto mappato: ${esc(noPower.join(", "))}.</p>`, `<p class="adv-note">No mapped power site: ${esc(noPower.join(", "))}.</p>`, `<p class="adv-note">지도에 표시된 발전소 없음: ${esc(noPower.join(", "))}.</p>`));
 
   // --- explainer ------------------------------------------------------------------------------------------------
   const eBody = section(el, { title: tr("Che cosa significano i simboli", "What the symbols mean"), note: tr("Ogni tipo di risorsa, la soglia per essere mappato e la fonte dei dati.", "Each resource type, the threshold a site must pass to be mapped, and where the data comes from.") });
@@ -221,7 +221,7 @@ export function mount(ctx) {
     const sIdx = st.state ? stateIdx.get(st.state) : null;
     link.base({ dimOthers: true, states: sIdx != null ? new Set([sIdx]) : undefined });
     stateChip.innerHTML = st.state
-      ? tr(`<span class="adv-fchip">Regione: <b>${esc(states[sIdx]?.name || st.state)}</b> · ${int(vis.length)} impianti<button type="button" data-clear-state aria-label="Togli il filtro per regione">✕</button></span>`, `<span class="adv-fchip">Region: <b>${esc(states[sIdx]?.name || st.state)}</b> · ${int(vis.length)} sites<button type="button" data-clear-state aria-label="Clear the region filter">✕</button></span>`)
+      ? tr(`<span class="adv-fchip">Regione: <b>${esc(states[sIdx]?.name || st.state)}</b> · ${int(vis.length)} impianti<button type="button" data-clear-state aria-label="Togli il filtro per regione">✕</button></span>`, `<span class="adv-fchip">Region: <b>${esc(states[sIdx]?.name || st.state)}</b> · ${int(vis.length)} sites<button type="button" data-clear-state aria-label="Clear the region filter">✕</button></span>`, `<span class="adv-fchip">지역: <b>${esc(states[sIdx]?.name || st.state)}</b> · 발전소 ${int(vis.length)}곳<button type="button" data-clear-state aria-label="지역 필터 지우기">✕</button></span>`)
       : "";
     const r = (v) => 24 * Math.sqrt(v / vMax);
     legendBox.innerHTML = sizeLegend([250, 1000, 4000].filter((v) => v <= vMax * 1.2), r, (v) => `${int(v)} MW`, tr("Area del cerchio = potenza", "Circle area = capacity"));

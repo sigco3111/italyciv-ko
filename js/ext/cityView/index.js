@@ -59,7 +59,7 @@ export async function install(app) {
     b.type = "button";
     b.className = "cv-open";
     b.innerHTML = `<span class="cv-open-ic" aria-hidden="true">${icon("layers", "▦", { size: 15 })}</span><span>${tr("Apri la vista città", "Open City View")}</span><span class="cv-open-go" aria-hidden="true">›</span>`;
-    b.title = tr(`Apri ${city.name} nella vista città: la provincia sulla mappa, abitanti, rese, indicatori, risorse e province simili`, `Open ${city.name} in the City View: its province on the map, people, yields, indicators, resources and peers`);
+    b.title = tr(`Apri ${city.name} nella vista città: la provincia sulla mappa, abitanti, rese, indicatori, risorse e province simili`, `Open ${city.name} in the City View: its province on the map, people, yields, indicators, resources and peers`, `도시 보기에서 ${city.name} 열기: 지도 위의 현, 주민, 산출물, 지표, 자원, 비슷한 현`);
     b.onclick = () => openCityView(city);
     head.appendChild(b);
   }
@@ -211,9 +211,9 @@ export async function install(app) {
     }
     const col = `rgb(${m.stateRGB.map((v) => v | 0).join(",")})`;
     const n = m.footprint.length;
-    cv.legend.setAttribute("aria-label", tr(`La provincia di ${m.city.name} sulla mappa`, `The province of ${m.city.name} on the map`));
+    cv.legend.setAttribute("aria-label", tr(`La provincia di ${m.city.name} sulla mappa`, `The province of ${m.city.name} on the map`, `지도 위 ${m.city.name} 현`));
     cv.legend.innerHTML = `
-      <div class="cv-ml-t"><i class="cv-ml-sw" style="--sc:${col}"></i><b title="${esc(m.city.full || m.city.name)}">${esc(m.city.name)}</b><span class="cv-ml-k">· ${n} ${tr(n === 1 ? "esagono" : "esagoni", n === 1 ? "hex" : "hexes")}</span><button type="button" class="cv-ml-i" aria-controls="cv-ml-body" title="${tr("Legenda", "Map key")}">i</button></div>
+      <div class="cv-ml-t"><i class="cv-ml-sw" style="--sc:${col}"></i><b title="${esc(m.city.full || m.city.name)}">${esc(m.city.name)}</b><span class="cv-ml-k">· ${n} ${tr(n === 1 ? "esagono" : "esagoni", n === 1 ? "hex" : "hexes", "육각형")}</span><button type="button" class="cv-ml-i" aria-controls="cv-ml-body" title="${tr("Legenda", "Map key")}">i</button></div>
       <div class="cv-ml-sch">${icon("layers", "▦", { size: 11 })}${tr("Residenti e uso del suolo sono stime", "Residents and land use are estimates")}</div>
       <div class="cv-ml-body" id="cv-ml-body">
         <div class="cv-ml-r"><span class="cv-ml-pill">${icon("pop", "👥", { size: 11 })}≈</span>${tr("residenti per esagono <small>(densità × superficie)</small>", "residents per hex <small>(density × area)</small>")}</div>

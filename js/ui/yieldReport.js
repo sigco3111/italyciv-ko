@@ -138,9 +138,9 @@ export function buildReport(key, { nation, states, cities, lenses } = {}) {
 
 function reportPopulation(rep, n, st, metros) {
   const yrs = Array.isArray(n.growth_years) && n.growth_years.length === 2 ? n.growth_years : null;
-  const since = yrs ? tr(` dal 1° gennaio ${yrs[0]}`, ` since 1 January ${yrs[0]}`) : "";
+  const since = yrs ? tr(` dal 1° gennaio ${yrs[0]}`, ` since 1 January ${yrs[0]}`, ` (${yrs[0]}년 1월 1일 이후)`) : "";
   if (fin(n.growth)) rep.context.push(`${signedPct(n.growth, 2)}${since} (ISTAT)`);
-  if (fin(n.median_age)) rep.context.push(tr(`Età mediana ${comma(n.median_age.toFixed(1))} anni`, `Median age ${n.median_age.toFixed(1)}`));
+  if (fin(n.median_age)) rep.context.push(tr(`Età mediana ${comma(n.median_age.toFixed(1))} anni`, `Median age ${n.median_age.toFixed(1)}`, `중간 연령 ${comma(n.median_age.toFixed(1))}세`));
 
   const g = (o) => o.growth;
   const row = (x) => ({ label: x.r.name, sub: x.r.kind === "city" ? x.r.sub : "", value: x.v, text: signedPct(x.v, 2), tone: x.v >= 0 ? "good" : "bad" });
@@ -150,17 +150,17 @@ function reportPopulation(rep, n, st, metros) {
     if (list.length < 2) return;
     const k = Math.min(3, Math.floor(list.length / 2));
     const top = list.slice(0, k), bottom = list.slice(-k).reverse();
-    groups.push({ title: tr(`${what} che crescono di più`, `Fastest-growing ${what.toLowerCase()}`), rows: top.map(row) });
-    groups.push({ title: bottom.every((x) => x.v < 0) ? tr(`${what} che calano di più`, `Fastest-shrinking ${what.toLowerCase()}`) : tr(`${what} che crescono di meno`, `Slowest-growing ${what.toLowerCase()}`), rows: bottom.map(row) });
+    groups.push({ title: tr(`${what} che crescono di più`, `Fastest-growing ${what.toLowerCase()}`, `가장 빠르게 늘어나는 ${what}`), rows: top.map(row) });
+    groups.push({ title: bottom.every((x) => x.v < 0) ? tr(`${what} che calano di più`, `Fastest-shrinking ${what.toLowerCase()}`, `가장 빠르게 줄어드는 ${what}`) : tr(`${what} che crescono di meno`, `Slowest-growing ${what.toLowerCase()}`, `가장 느리게 늘어나는 ${what}`), rows: bottom.map(row) });
   };
   extremes(sorted(st, g), tr("Regioni", "Regions"));
   extremes(sorted(metros, g), tr("Province", "Provinces"));
-  if (groups.length) rep.breakdown = { title: yrs ? tr(`Variazione dei residenti ${yrs[0]}–${yrs[1]}`, `Population change ${yrs[0]}–${yrs[1]}`) : tr("Variazione dei residenti", "Population change"), note: "", groups };
+  if (groups.length) rep.breakdown = { title: yrs ? tr(`Variazione dei residenti ${yrs[0]}–${yrs[1]}`, `Population change ${yrs[0]}–${yrs[1]}`, `주민 증감 ${yrs[0]}–${yrs[1]}`) : tr("Variazione dei residenti", "Population change"), note: "", groups };
 
   rep.boards.modes = [
     { id: "abs", label: tr("Più popolose", "Largest"), states: rank(st, (o) => o.population), metros: rank(metros, (o) => o.population) },
     {
-      id: "rel", label: tr("Crescita", "Growth"), hint: tr(`Variazione dei residenti${since}. Le città contano tutta la provincia.`, `Population change${since}. Cities count their whole province.`),
+      id: "rel", label: tr("Crescita", "Growth"), hint: tr(`Variazione dei residenti${since}. Le città contano tutta la provincia.`, `Population change${since}. Cities count their whole province.`, `주민 증감${since}. 도시는 현 전체를 합산합니다.`),
       states: rank(st, g, { fmt: (v) => signedPct(v, 2), exact: (v) => signedPct(v, 3) }), metros: rank(metros, g, { fmt: (v) => signedPct(v, 2), exact: (v) => signedPct(v, 3) }),
     },
   ];
@@ -169,7 +169,7 @@ function reportPopulation(rep, n, st, metros) {
 function reportRate(rep, n, st, metros) {
   const u = (o) => o.employment_rate;
   const ss = sorted(st, u);
-  if (ss.length >= 2) rep.context.push(tr(`Per regione: da ${pct(ss.at(-1).v)} (${ss.at(-1).r.name}) a ${pct(ss[0].v)} (${ss[0].r.name})`, `By region: from ${pct(ss.at(-1).v)} (${ss.at(-1).r.name}) to ${pct(ss[0].v)} (${ss[0].r.name})`));
+  if (ss.length >= 2) rep.context.push(tr(`Per regione: da ${pct(ss.at(-1).v)} (${ss.at(-1).r.name}) a ${pct(ss[0].v)} (${ss[0].r.name})`, `By region: from ${pct(ss.at(-1).v)} (${ss.at(-1).r.name}) to ${pct(ss[0].v)} (${ss[0].r.name})`, `지역별: ${pct(ss.at(-1).v)}(${ss.at(-1).r.name})~${pct(ss[0].v)}(${ss[0].r.name})`));
   const tone = (v) => (!fin(n.employment_rate) || Math.abs(v / n.employment_rate - 1) < 0.03 ? null : v < n.employment_rate ? "bad" : "good");
   const row = (label, x) => ({ label: `${label}: ${x.r.name}`, sub: x.r.kind === "city" ? x.r.sub : "", value: x.v, text: pct(x.v), tone: tone(x.v) });
   const spread = (list) => (list.length >= 3 ? [row(tr("Più alto", "Highest"), list[0]), row(tr("Mediana", "Median"), list[Math.floor(list.length / 2)]), row(tr("Più basso", "Lowest"), list.at(-1))] : []);
@@ -189,10 +189,10 @@ function reportRate(rep, n, st, metros) {
 function reportGold(rep, nation, n, st, metros) {
   const gold = (o) => o.yields?.gold ?? null;
   const pp = ratio(rep.total, n.population);
-  if (pp != null) rep.context.push(tr(`${dollars(pp)} a persona all'anno (reddito 2019 ÷ residenti 2023)`, `${dollars(pp)} per person per year (2019 income ÷ 2023 residents)`));
+  if (pp != null) rep.context.push(tr(`${dollars(pp)} a persona all'anno (reddito 2019 ÷ residenti 2023)`, `${dollars(pp)} per person per year (2019 income ÷ 2023 residents)`, `1인당 연 ${dollars(pp)} (2019년 소득 ÷ 2023년 주민)`));
   const perPerson = (o) => ratio(gold(o), o.population);
   const ss = sorted(st, perPerson);
-  if (ss.length >= 2) rep.context.push(tr(`Per regione: da ${dollars(ss.at(-1).v)} (${ss.at(-1).r.name}) a ${dollars(ss[0].v)} (${ss[0].r.name})`, `By region: from ${dollars(ss.at(-1).v)} (${ss.at(-1).r.name}) to ${dollars(ss[0].v)} (${ss[0].r.name})`));
+  if (ss.length >= 2) rep.context.push(tr(`Per regione: da ${dollars(ss.at(-1).v)} (${ss.at(-1).r.name}) a ${dollars(ss[0].v)} (${ss[0].r.name})`, `By region: from ${dollars(ss.at(-1).v)} (${ss.at(-1).r.name}) to ${dollars(ss[0].v)} (${ss[0].r.name})`, `지역별: ${dollars(ss.at(-1).v)}(${ss.at(-1).r.name})~${dollars(ss[0].v)}(${ss[0].r.name})`));
   rep.boards.modes = [
     { id: "abs", label: tr("Totale", "Total"), states: rank(st, gold, { fmt: money, exact: dollars }), metros: rank(metros, gold, { fmt: money, exact: dollars }) },
     {
@@ -205,15 +205,15 @@ function reportGold(rep, nation, n, st, metros) {
 function reportCount(rep, def, nation, n, st, metros) {
   const key = def.key;
   const per1k = ratio(rep.total, n.population);
-  if (per1k != null) rep.context.push(tr(`${comma((per1k * 1000).toFixed(per1k * 1000 < 10 ? 1 : 0))} ogni 1.000 residenti`, `${(per1k * 1000).toFixed(per1k * 1000 < 10 ? 1 : 0)} per 1,000 residents`));
+  if (per1k != null) rep.context.push(tr(`${comma((per1k * 1000).toFixed(per1k * 1000 < 10 ? 1 : 0))} ogni 1.000 residenti`, `${(per1k * 1000).toFixed(per1k * 1000 < 10 ? 1 : 0)} per 1,000 residents`, `주민 1,000명당 ${comma((per1k * 1000).toFixed(per1k * 1000 < 10 ? 1 : 0))}`));
   const y = (o) => o.yields?.[key];
   const per = (o) => { const r = ratio(y(o), o.population); return r == null ? null : r * 1000; };
   const ss = sorted(st, per);
-  if (ss.length >= 2) rep.context.push(tr(`Ogni 1.000 residenti, per regione: da ${comma(ss.at(-1).v.toFixed(1))} (${ss.at(-1).r.name}) a ${comma(ss[0].v.toFixed(1))} (${ss[0].r.name})`, `Per 1,000 residents, by region: from ${ss.at(-1).v.toFixed(1)} (${ss.at(-1).r.name}) to ${ss[0].v.toFixed(1)} (${ss[0].r.name})`));
+  if (ss.length >= 2) rep.context.push(tr(`Ogni 1.000 residenti, per regione: da ${comma(ss.at(-1).v.toFixed(1))} (${ss.at(-1).r.name}) a ${comma(ss[0].v.toFixed(1))} (${ss[0].r.name})`, `Per 1,000 residents, by region: from ${ss.at(-1).v.toFixed(1)} (${ss.at(-1).r.name}) to ${ss[0].v.toFixed(1)} (${ss[0].r.name})`, `주민 1,000명당, 지역별: ${comma(ss.at(-1).v.toFixed(1))}(${ss.at(-1).r.name})~${comma(ss[0].v.toFixed(1))}(${ss[0].r.name})`));
   const f1 = (v) => comma(v.toFixed(v < 10 ? 2 : 1));
   rep.boards.modes = [
     { id: "abs", label: tr("Totale", "Total"), states: rank(st, y), metros: rank(metros, y) },
-    { id: "rel", label: tr("Ogni 1.000 abitanti", "Per 1,000 people"), hint: tr(`${def.label} ogni 1.000 residenti.`, `${def.label} per 1,000 residents.`), states: rank(st, per, { fmt: f1, exact: f1 }), metros: rank(metros, per, { fmt: f1, exact: f1 }) },
+    { id: "rel", label: tr("Ogni 1.000 abitanti", "Per 1,000 people"), hint: tr(`${def.label} ogni 1.000 residenti.`, `${def.label} per 1,000 residents.`, `주민 1,000명당 ${def.label}.`), states: rank(st, per, { fmt: f1, exact: f1 }), metros: rank(metros, per, { fmt: f1, exact: f1 }) },
   ];
 }
 
@@ -246,7 +246,7 @@ function barsHtml(bd, expanded) {
     })
     .join("");
   const more = bd.collapseAfter && all.length > bd.collapseAfter
-    ? `<button class="yr-more" data-more aria-expanded="${expanded}">${expanded ? tr("Mostra meno", "Show fewer") : tr(`Mostra tutti (${all.length})`, `Show all ${all.length}`)}</button>` : "";
+    ? `<button class="yr-more" data-more aria-expanded="${expanded}">${expanded ? tr("Mostra meno", "Show fewer") : tr(`Mostra tutti (${all.length})`, `Show all ${all.length}`, `모두 보기 (${all.length})`)}</button>` : "";
   return groups + more;
 }
 
@@ -338,7 +338,7 @@ export function initYieldReports(opts) {
         <p class="yr-note yr-hint">${esc(hintText(m))}</p>
         <div id="yr-board" role="tabpanel" aria-labelledby="yr-tab-${tab}">${boardHtml(m?.[tab])}</div></section>` : ""}
       ${rep.lens ? `<div class="yr-foot"><p class="yr-note yr-lens-note">${tr("Misura collegata, non questo totale", "Related measure, not this total")}: ${esc(rep.lens.unit || rep.lens.name)}${rep.lens.vintage ? ` (${esc(rep.lens.vintage)})` : ""}.</p>
-        <button class="btn yr-lens" data-lens="${esc(rep.lens.id)}">${icon("layers", "🗺️", { size: 14 })}${tr(`Mappa collegata: lente ${esc(rep.lens.name)}`, `Related map: ${esc(rep.lens.name)} lens`)}</button></div>` : ""}
+        <button class="btn yr-lens" data-lens="${esc(rep.lens.id)}">${icon("layers", "🗺️", { size: 14 })}${tr(`Mappa collegata: lente ${esc(rep.lens.name)}`, `Related map: ${esc(rep.lens.name)} lens`, `연결된 지도: ${esc(rep.lens.name)} 렌즈`)}</button></div>` : ""}
       ${advisorButtons(rep.key)}`;
   }
 
@@ -347,7 +347,7 @@ export function initYieldReports(opts) {
     const list = advisorApp() ? ADVISOR_FOR[key] || [] : [];
     if (!list.length) return "";
     return `<div class="yr-foot yr-adv">${list.map((a) => `<button class="btn yr-advisor" data-advisor="${esc(a.id)}"${a.industry ? ` data-industry="${esc(a.industry)}"` : ""}
-      title="${tr(`Apri il consigliere ${esc(a.label)}: grafici, tabelle e mappa collegati`, `Open the ${esc(a.label)} advisor: charts, tables and the map linked together`)}">${icon("g-people", "👥", { size: 14 })}${tr("Consigliere", "Advisor")}: ${esc(a.label)}</button>`).join("")}</div>`;
+      title="${tr(`Apri il consigliere ${esc(a.label)}: grafici, tabelle e mappa collegati`, `Open the ${esc(a.label)} advisor: charts, tables and the map linked together`, `${esc(a.label)} 자문관 열기: 차트, 표, 지도가 함께 연결됩니다`)}">${icon("g-people", "👥", { size: 14 })}${tr("Consigliere", "Advisor")}: ${esc(a.label)}</button>`).join("")}</div>`;
   }
 
   // The ranking's hint, plus (on the States tab) which states are ranked.

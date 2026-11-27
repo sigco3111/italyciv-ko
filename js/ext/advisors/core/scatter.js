@@ -56,8 +56,8 @@ export function createScatter(host, opts) {
       r: o.size ? rmin + (rmax - rmin) * Math.sqrt(clamp((fin(p.s) ? p.s : 0) / smax, 0, 1)) : o.radius || 3,
     })).sort((a, b) => b.r - a.r);
     root._count = valid.length;
-    cv.setAttribute("aria-label", o.ariaLabel || tr(`Grafico a dispersione di ${valid.length} punti: ${o.y?.label || "y"} rispetto a ${o.x?.label || "x"}`, `Scatter plot of ${valid.length} points: ${o.y?.label || "y"} against ${o.x?.label || "x"}`));
-    hint.textContent = o.brush === false ? "" : tr(`${valid.length.toLocaleString(locale)} punti · trascina per selezionare`, `${valid.length.toLocaleString(locale)} points · drag to select`);
+    cv.setAttribute("aria-label", o.ariaLabel || tr(`Grafico a dispersione di ${valid.length} punti: ${o.y?.label || "y"} rispetto a ${o.x?.label || "x"}`, `Scatter plot of ${valid.length} points: ${o.y?.label || "y"} against ${o.x?.label || "x"}`, `산점도: 포인트 ${valid.length}개, ${o.x?.label || "x"} 대비 ${o.y?.label || "y"}`));
+    hint.textContent = o.brush === false ? "" : tr(`${valid.length.toLocaleString(locale)} punti · trascina per selezionare`, `${valid.length.toLocaleString(locale)} points · drag to select`, `포인트 ${valid.length.toLocaleString(locale)}개 · 드래그로 선택`);
     draw();
   }
 

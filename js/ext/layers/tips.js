@@ -1,7 +1,7 @@
 // Hover tooltips for the map-art layers (HTML strings; every data value is escaped). Each says where the number comes
 // from and the caveat that matters for it (FAF values are model estimates; bases have no published headcount; the
 // trade arc is a drawing aid; curated landmarks are an editorial pick).
-import { EN, t as tr } from "../../i18n.js";
+import { EN, KO, t as tr } from "../../i18n.js";
 import { esc, compact, int, pct } from "../../format.js";
 import { FORT_KINDS, fortKind, WONDER_KINDS } from "../../render/art/sites.js";
 import { MODE_STYLE } from "../../render/art/improvements.js";
@@ -19,7 +19,9 @@ function usd(n) {
   return `$${int(n)}`;
 }
 
-const HUB_NAME = EN
+const HUB_NAME = KO
+  ? { L: "대형 공항 (연 승객 ≥ 1,000만)", M: "중형 공항 (≥ 300만)", S: "소형 공항 (≥ 50만)", N: "기타 공항" }
+  : EN
   ? { L: "Large airport (≥ 10M passengers)", M: "Medium airport (≥ 3M)", S: "Small airport (≥ 500K)", N: "Minor airport" }
   : { L: "Grande aeroporto (≥ 10 mln di passeggeri)", M: "Aeroporto medio (≥ 3 mln)", S: "Aeroporto piccolo (≥ 500 mila)", N: "Aeroporto minore" };
 
@@ -27,7 +29,7 @@ export const tips = {
   port(p, m) {
     const lines = [
       `<b>${esc(p.name)}</b> ${muted(esc(p.state || ""))}`,
-      tr(`Sede dell'Autorità di sistema portuale del ${esc(p.authority || "")}`, `Seat of the Port System Authority: ${esc(p.authority || "")}`),
+      tr(`Sede dell'Autorità di sistema portuale del ${esc(p.authority || "")}`, `Seat of the Port System Authority: ${esc(p.authority || "")}`, `항만시스템청 소재지: ${esc(p.authority || "")}`),
       muted(tr("Nessun dato di traffico disponibile qui; posizione scelta a mano.", "No traffic data available here; position picked by hand.")),
     ];
     return lines.join("<br>");
@@ -35,7 +37,7 @@ export const tips = {
   airport(a) {
     const lines = [`<b>${esc(a.id)} · ${esc(a.name)}</b> ${muted(esc([a.city, a.state].filter(Boolean).join(", ")))}`];
     if (a.hub) lines.push(esc(HUB_NAME[a.hub] || a.hub));
-    if (a.enplanements != null) lines.push(tr(`<b>${int(a.enplanements)}</b> passeggeri nel ${esc(a.year)}`, `<b>${int(a.enplanements)}</b> passengers in ${esc(a.year)}`));
+    if (a.enplanements != null) lines.push(tr(`<b>${int(a.enplanements)}</b> passeggeri nel ${esc(a.year)}`, `<b>${int(a.enplanements)}</b> passengers in ${esc(a.year)}`, `${esc(a.year)}년 승객 <b>${int(a.enplanements)}</b>명`));
     lines.push(muted(tr("Assaeroporti (via Wikipedia); posizione OurAirports.", "Assaeroporti (via Wikipedia); position from OurAirports.")));
     return lines.join("<br>");
   },
@@ -46,7 +48,7 @@ export const tips = {
     const rule = m.data.wonders?.rules?.find((r) => r.id === x.rule);
     const mt = x.metrics || {};
     const lines = [`<b>${esc(x.name)}</b> ${muted(esc([x.state].filter(Boolean).join("")))}`];
-    lines.push(tr(`${esc(k)} · Patrimonio mondiale UNESCO dal ${esc(mt.inscribed ?? "")}${mt.type ? ` (sito ${esc(mt.type)})` : ""}`, `${esc(k)} · UNESCO World Heritage since ${esc(mt.inscribed ?? "")}${mt.type ? ` (${esc(mt.type)} site)` : ""}`));
+    lines.push(tr(`${esc(k)} · Patrimonio mondiale UNESCO dal ${esc(mt.inscribed ?? "")}${mt.type ? ` (sito ${esc(mt.type)})` : ""}`, `${esc(k)} · UNESCO World Heritage since ${esc(mt.inscribed ?? "")}${mt.type ? ` (${esc(mt.type)} site)` : ""}`, `${esc(k)} · ${esc(mt.inscribed ?? "")}년 유네스코 세계유산 등재${mt.type ? ` (${esc(mt.type)} 유산)` : ""}`));
     if (rule?.text) lines.push(muted(esc(rule.text)));
     return lines.join("<br>");
   },

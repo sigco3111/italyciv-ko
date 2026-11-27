@@ -46,7 +46,7 @@ export function openStatePanel(idx, ctx) {
       { title: t("Città principali", "Biggest cities"), html: cityRows },
       !hasEcon && { title: t("Dati", "Data"), html: `<p class="muted">${t("Le statistiche regionali non sono in questi dati (manca states.json).", "Regional statistics are not in this data build (states.json is missing).")}</p>` },
     ],
-    foot: t(`Fonti: ${esc(nation.vintage)}. Le posizioni sono tra le ${count} regioni (1 = la più grande).`, `Sources: ${esc(nation.vintage)}. Ranks are among the ${count} regions (1 = largest).`),
+    foot: t(`Fonti: ${esc(nation.vintage)}. Le posizioni sono tra le ${count} regioni (1 = la più grande).`, `Sources: ${esc(nation.vintage)}. Ranks are among the ${count} regions (1 = largest).`, `출처: ${esc(nation.vintage)}. 순위는 ${count}개 지역 기준입니다 (1 = 가장 큼).`),
     onClose: ctx.onClose,
     onPedia: ctx.onPedia,
     wire(panel) {

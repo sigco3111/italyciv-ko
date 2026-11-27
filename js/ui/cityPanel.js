@@ -35,7 +35,7 @@ export function openCityPanel(city, ctx) {
       { title: t("Benessere e casa", "Prosperity & housing"), html: amenities(city, n) + gdpRow(city) },
       city.jobs && { title: t("Distretti · dove si lavora", "Districts · where people work"), html: industries(city, nation) },
     ],
-    foot: t(`Fonti: ${esc(nation.vintage)}. La «città» è l'intera provincia (o città metropolitana) del capoluogo: tutti i dati sono provinciali.`, `Sources: ${esc(nation.vintage)}. A “city” is the whole province (or metropolitan city) of its capital: every figure is provincial.`),
+    foot: t(`Fonti: ${esc(nation.vintage)}. La «città» è l'intera provincia (o città metropolitana) del capoluogo: tutti i dati sono provinciali.`, `Sources: ${esc(nation.vintage)}. A “city” is the whole province (or metropolitan city) of its capital: every figure is provincial.`, `출처: ${esc(nation.vintage)}. 「도시」는 주도가 속한 현(또는 광역시) 전체입니다: 모든 수치는 현 단위입니다.`),
     onClose: ctx.onClose,
     onPedia: ctx.onPedia,
     wire(panel) {

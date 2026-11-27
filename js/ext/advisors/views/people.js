@@ -7,7 +7,7 @@ export const { mount } = makeTopic({
   tiles: (d) => [
     { label: t("Residenti", "Residents"), value: count3(d.nat.population), sub: t("ISTAT, 1° gennaio 2023", "ISTAT, 1 January 2023") },
     { label: t("Variazione 2022–2023", "Change 2022–2023"), value: signedPct(d.nat.growth, 2), sub: "ISTAT" },
-    { label: t("Province", "Provinces"), value: int(d.levels.metros.rows.length), sub: t(`${d.levels.states.rows.length} regioni`, `${d.levels.states.rows.length} regions`) },
+    { label: t("Province", "Provinces"), value: int(d.levels.metros.rows.length), sub: t(`${d.levels.states.rows.length} regioni`, `${d.levels.states.rows.length} regions`, `지역 ${d.levels.states.rows.length}곳`) },
   ],
   map: ["density", "age", "elderly"],
   measures: [

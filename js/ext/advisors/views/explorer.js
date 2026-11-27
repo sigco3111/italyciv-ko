@@ -243,7 +243,7 @@ export async function mount(ctx) {
     if (!table) {
       table = createTable(tableHost, {
         caption: `${lv.label} table`, columns: cols, rows: [], sort: { key: sortKey, dir: "desc" }, rank: true, maxHeight: 360,
-        search: tr(`Cerca tra le ${lv.label.toLowerCase()}`, `Search ${lv.label.toLowerCase()}`),
+        search: tr(`Cerca tra le ${lv.label.toLowerCase()}`, `Search ${lv.label.toLowerCase()}`, `${lv.label}에서 검색`),
         onHover: (r) => { link.hover(r ? rowsHighlight(L(), [r]) : null); scatter.setHot(r ? r.key : null); },
         onClick: (r) => L().focus(r),
       });
@@ -336,7 +336,7 @@ export async function mount(ctx) {
       b.className = "adv-lensbtn";
       const on = app.state.lens?.id === lens.id;
       b.setAttribute("aria-pressed", String(on));
-      b.textContent = on ? tr(`Lente ${lens.name} attiva`, `Showing the ${lens.name} lens`) : tr(`Mostra ${f.label} sulla mappa come lente`, `Show ${f.label} on the map as a lens`);
+      b.textContent = on ? tr(`Lente ${lens.name} attiva`, `Showing the ${lens.name} lens`, `${lens.name} 렌즈 켜짐`) : tr(`Mostra ${f.label} sulla mappa come lente`, `Show ${f.label} on the map as a lens`, `${f.label}을(를) 지도에 렌즈로 표시`);
       b.addEventListener("click", () => { app.setLens(app.state.lens?.id === lens.id ? null : lens.id); drawScatter(); });
       lensRow.appendChild(b);
     }
@@ -345,7 +345,7 @@ export async function mount(ctx) {
     const srcIds = [fx, fy, fs, fc].filter(Boolean).map((f) => f.source).filter(Boolean);
     srcEl.innerHTML = sourcesHtml(data, [...srcIds, st.level === "counties" ? "acs_5yr" : "acs_1yr"], [
       tr("Le colonne segnate ≈ sono, per le regioni, medie delle province pesate per popolazione: una buona guida, non il dato regionale ufficiale.", "Columns marked ≈ are, for regions, population-weighted means of the provinces: a fair guide, not the official regional figure."),
-      tr(`Dati: ${esc(data.vintage)}. Ogni «città» è la sua intera provincia.`, `Data: ${esc(data.vintage)}. Each “city” is its whole province.`),
+      tr(`Dati: ${esc(data.vintage)}. Ogni «città» è la sua intera provincia.`, `Data: ${esc(data.vintage)}. Each “city” is its whole province.`, `데이터: ${esc(data.vintage)}. 각 「도시」는 해당 현 전체입니다.`),
     ]);
   }
 

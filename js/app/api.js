@@ -476,7 +476,7 @@ export function createMapToggles({ dock, after, area, hash, onChange }) {
     btn.hidden = !list.length;
     const nOn = list.filter(isOn).length;
     btn.classList.toggle("active", nOn > 0);
-    btn.setAttribute("aria-label", tr(`Livelli della mappa (${nOn} di ${list.length} attivi)`, `Map layers (${nOn} of ${list.length} on)`));
+    btn.setAttribute("aria-label", tr(`Livelli della mappa (${nOn} di ${list.length} attivi)`, `Map layers (${nOn} of ${list.length} on)`, `지도 레이어 (${list.length}개 중 ${nOn}개 켜짐)`));
     btn.innerHTML = `${glyph("terrain", 15)}<span>${tr("Mappa", "Map")}</span>${nOn ? `<b class="ml-count">${nOn}</b>` : ""}`;
     if (pop.hidden) return;
     pop.innerHTML = `<div class="ml-head">${tr("Livelli della mappa", "Map layers")}</div>` + list.map((t) => {

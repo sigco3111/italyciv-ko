@@ -34,8 +34,8 @@ export function makeLayers(model, on, { tips = {}, app = null } = {}) {
   const moved = (it, html) => {
     if (!html || !it.nudged || typeof html !== "string") return html;
     const city = m.w.cityByCell.get(it.cell);
-    const where = city ? tr(`nell'esagono della città di ${esc(city.name)}`, `in ${esc(city.name)}'s city hex`) : tr("in un esagono di città", "in a city hex");
-    return `${html}<br><span class="muted">${tr(`Disegnato sull'esagono vicino per restare visibile; la posizione vera cade ${where}.`, `Drawn on the next hex so it stays visible; its true location falls ${where}.`)}</span>`;
+    const where = city ? tr(`nell'esagono della città di ${esc(city.name)}`, `in ${esc(city.name)}'s city hex`, `${esc(city.name)} 도시 육각형 안`) : tr("in un esagono di città", "in a city hex");
+    return `${html}<br><span class="muted">${tr(`Disegnato sull'esagono vicino per restare visibile; la posizione vera cade ${where}.`, `Drawn on the next hex so it stays visible; its true location falls ${where}.`, `계속 보이도록 옆 육각형에 그렸습니다. 실제 위치는 ${where}.`)}</span>`;
   };
   const ver = () => `v${m.version}`;
   const grid = () => m.w.grid;

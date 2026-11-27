@@ -534,9 +534,9 @@ async function main() {
   const stateName = (idx) => states?.[idx]?.name || w.raw.states[idx]?.name || t("Regione", "Region");
 
   function describeCanvas() {
-    const parts = [t("Mappa a esagoni dell'Italia", "Hex map of Italy"), state.lens ? t(`colorata dalla lente ${state.lens.name}`, `coloured by the ${state.lens.name} lens`) : t("con il terreno", "showing terrain")];
-    if (state.selectedCity) parts.push(t(`${state.selectedCity.name} selezionata`, `${state.selectedCity.name} selected`));
-    else if (state.selectedState != null) parts.push(t(`${stateName(state.selectedState)} selezionata`, `${stateName(state.selectedState)} selected`));
+    const parts = [t("Mappa a esagoni dell'Italia", "Hex map of Italy"), state.lens ? t(`colorata dalla lente ${state.lens.name}`, `coloured by the ${state.lens.name} lens`, `${state.lens.name} 렌즈로 색칠됨`) : t("con il terreno", "showing terrain")];
+    if (state.selectedCity) parts.push(t(`${state.selectedCity.name} selezionata`, `${state.selectedCity.name} selected`, `${state.selectedCity.name} 선택됨`));
+    else if (state.selectedState != null) parts.push(t(`${stateName(state.selectedState)} selezionata`, `${stateName(state.selectedState)} selected`, `${stateName(state.selectedState)} 선택됨`));
     canvas.setAttribute("aria-label", parts.join(", "));
   }
 
@@ -1277,5 +1277,5 @@ main().catch((err) => {
   const el = document.getElementById("loading");
   if (!el) return;
   el.classList.add("error");
-  el.textContent = t(`Impossibile caricare i dati della mappa (${err.message}). Esegui "python3 -m pipeline_it all" e servi web/ via HTTP.`, `Could not load the map data (${err.message}). Run "python3 -m pipeline_it all" and serve web/ over HTTP.`);
+  el.textContent = t(`Impossibile caricare i dati della mappa (${err.message}). Esegui "python3 -m pipeline_it all" e servi web/ via HTTP.`, `Could not load the map data (${err.message}). Run "python3 -m pipeline_it all" and serve web/ over HTTP.`, `지도 데이터를 불러오지 못했습니다(${err.message}). "python3 -m pipeline_it all"을 실행하고 web/를 HTTP로 서빙하세요.`);
 });

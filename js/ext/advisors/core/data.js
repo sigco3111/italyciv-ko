@@ -7,7 +7,7 @@
 //   row   = {key, name, sub, level, ref, v: {fieldKey: value}}
 //   field = {key, label, format, unit, higher_is, source, description, lens?, group, derived?}
 import { fin, ratio } from "./util.js";
-import { t as tr, EN } from "../../../i18n.js";
+import { t as tr, EN, KO } from "../../../i18n.js";
 
 // counties.json columns that have a lens of the same meaning in lenses.json.
 const LENS_OF = {
@@ -16,7 +16,11 @@ const LENS_OF = {
   broadband: "broadband", startups: "startups", culture: "culture", restaurants: "restaurants", crime: "crime",
   cars: "cars", turnout: "turnout", antidepressants: "antidepressants", climate_risk: "climate_risk",
 };
-const GN = EN ? { Persone: "People", Benessere: "Prosperity", Lavoro: "Work", Conoscenza: "Knowledge", "Vita quotidiana": "Daily life", "Salute e sicurezza": "Health & safety", Ambiente: "Environment", Territorio: "Land", Altro: "Other", Rese: "Yields", Nome: "Name" } : {};
+const GN = KO
+  ? { Persone: "인구", Benessere: "생활", Lavoro: "일자리", Conoscenza: "지식", "Vita quotidiana": "일상", "Salute e sicurezza": "건강·안전", Ambiente: "환경", Territorio: "국토", Altro: "기타", Rese: "산출물", Nome: "이름" }
+  : EN
+  ? { Persone: "People", Benessere: "Prosperity", Lavoro: "Work", Conoscenza: "Knowledge", "Vita quotidiana": "Daily life", "Salute e sicurezza": "Health & safety", Ambiente: "Environment", Territorio: "Land", Altro: "Other", Rese: "Yields", Nome: "Name" }
+  : {};
 const G = (g) => GN[g] || g;
 const GROUP_OF = {
   population: "Persone", density: "Persone", median_age: "Persone", elderly: "Persone", growth: "Persone", old_age: "Persone", births: "Persone",

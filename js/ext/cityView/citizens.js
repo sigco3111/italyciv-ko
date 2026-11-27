@@ -7,7 +7,7 @@
 // the same largest-remainder method), a caption ("each figure ≈ 72K workers"), a read-out line that a hovered or
 // focused figure fills ("1 in 7 workers in San Jose is an engineer, coder or scientist (US: 1 in 14)"), and a thin
 // U.S. bar for comparison. A row Census left out is said so, never drawn as zeros.
-import { DEC, locale, EN, t as tr } from "../../i18n.js";
+import { DEC, locale, EN, KO, t as tr } from "../../i18n.js";
 import { esc, int, pct } from "../../format.js";
 import { compact } from "./fmt.js";
 import { CATEGORY_COLOR, figureCanvas, loadPainter } from "./figures.js";
@@ -58,9 +58,30 @@ const SHORT_EN = {
   education: { less_than_hs: "No diploma", high_school: "Diploma or more" },
 };
 
-const ROWS = EN ? ROWS_EN : ROWS_IT;
-const PHRASE = EN ? PHRASE_EN : PHRASE_IT;
-const SHORT = EN ? SHORT_EN : SHORT_IT;
+const ROWS_KO = [
+  { id: "age", title: "세대", sub: "연령별", noun: ["주민", "주민"], n: null },
+  { id: "education", title: "학력", sub: "25-64세", noun: ["25-64세 성인", "25-64세 성인"], n: 10 },
+];
+const PHRASE_KO = {
+  age: {
+    child: ["18세 미만입니다", "18세 미만입니다"],
+    young: ["18-34세입니다", "18-34세입니다"],
+    midlife: ["35-64세입니다", "35-64세입니다"],
+    elder: ["65세 이상입니다", "65세 이상입니다"],
+  },
+  education: {
+    less_than_hs: ["고졸 미만입니다", "고졸 미만입니다"],
+    high_school: ["고졸 이상입니다", "고졸 이상입니다"],
+  },
+};
+const SHORT_KO = {
+  age: { child: "18세 미만", young: "18–34", midlife: "35–64", elder: "65+" },
+  education: { less_than_hs: "고졸 미만", high_school: "고졸 이상" },
+};
+
+const ROWS = KO ? ROWS_KO : EN ? ROWS_EN : ROWS_IT;
+const PHRASE = KO ? PHRASE_KO : EN ? PHRASE_EN : PHRASE_IT;
+const SHORT = KO ? SHORT_KO : EN ? SHORT_EN : SHORT_IT;
 
 /** Largest-remainder rounding of counts into n figures (the pipeline's method, for rows without figures). */
 export function largestRemainder(counts, keys, n) {
@@ -81,19 +102,19 @@ export function oneIn(share) {
   if (share < 0.001) return { text: tr("meno di 1 su 1.000", "fewer than 1 in 1,000"), plural: false };
   if (share >= 0.3) {
     const k = Math.round(share * 10);
-    return k >= 10 ? { text: tr("quasi tutti", "nearly all"), plural: true } : { text: tr(`${k} su 10`, `${k} in 10`), plural: k !== 1 };
+    return k >= 10 ? { text: tr("quasi tutti", "nearly all"), plural: true } : { text: tr(`${k} su 10`, `${k} in 10`, `10명 중 ${k}명`), plural: k !== 1 };
   }
   const n = Math.round(1 / share);
-  return { text: tr(`1 su ${int(n)}`, `1 in ${int(n)}`), plural: false };
+  return { text: tr(`1 su ${int(n)}`, `1 in ${int(n)}`, `${int(n)}명 중 1명`), plural: false };
 }
 
 function sentence(rowId, key, share, natShare, cityName, noun) {
   const a = oneIn(share);
   if (!a) return "";
-  const ph = PHRASE[rowId]?.[key] || tr(["è in questo gruppo", "sono in questo gruppo"], ["is in this group", "are in this group"]);
+  const ph = PHRASE[rowId]?.[key] || tr(["è in questo gruppo", "sono in questo gruppo"], ["is in this group", "are in this group"], ["이 그룹에 속합니다", "이 그룹에 속합니다"]);
   const us = oneIn(natShare);
   const lead = a.text.charAt(0).toUpperCase() + a.text.slice(1);
-  return tr(`${lead} ${noun[1]} della provincia di ${cityName} ${a.plural ? ph[1] : ph[0]}${us ? ` (Italia: ${us.text})` : ""}`, `${lead} ${noun[1]} in the province of ${cityName} ${a.plural ? ph[1] : ph[0]}${us ? ` (Italy: ${us.text})` : ""}`);
+  return tr(`${lead} ${noun[1]} della provincia di ${cityName} ${a.plural ? ph[1] : ph[0]}${us ? ` (Italia: ${us.text})` : ""}`, `${lead} ${noun[1]} in the province of ${cityName} ${a.plural ? ph[1] : ph[0]}${us ? ` (Italy: ${us.text})` : ""}`, `${cityName} 현의 ${noun[1]} 가운데 ${lead} ${a.plural ? ph[1] : ph[0]}${us ? ` (이탈리아: ${us.text})` : ""}`);
 }
 
 function rowModel(rowDef, row, nat, groups, figuresN) {
@@ -118,7 +139,7 @@ export function citizensHtml(m, data) {
   if (!data || !data.cities) return `<p class="muted cv-note">${tr("I dati sugli abitanti non sono disponibili.", "The citizen mix is not available.")}</p>`;
   const row0 = data.cities[c.id];
   if (!row0) {
-    return `<p class="muted cv-note">${tr(`Nessun dato sugli abitanti per ${esc(c.name)}.`, `No citizen figures for ${esc(c.name)}.`)}</p>`;
+    return `<p class="muted cv-note">${tr(`Nessun dato sugli abitanti per ${esc(c.name)}.`, `No citizen figures for ${esc(c.name)}.`, `${esc(c.name)}의 주민 데이터가 없습니다.`)}</p>`;
   }
   const nat = data.national || {};
   const groups = data.groups || {};
@@ -136,7 +157,7 @@ export function citizensHtml(m, data) {
   const great = top && topRow ? `<div class="cv-great" style="--fc:${esc(CATEGORY_COLOR[top.row]?.[top.key] || "#c9a45c")}">
       <span class="cv-great-fig" data-great="${esc(top.row)}|${esc(top.key)}" aria-hidden="true"></span>
       <div><small>${tr("Abitanti che spiccano", "Standout citizens")}</small><b>${esc(label[top.row]?.[top.key] || top.key)}</b>
-      <span>${tr(`${pct(top.share, 1)} dei ${esc(topRow.noun[1])} qui, ${pct(top.national, 1)} in Italia: ${top.ratio.toFixed(2).replace(".", DEC)}× la quota italiana.`, `${pct(top.share, 1)} of ${esc(topRow.noun[1])} here, ${pct(top.national, 1)} in Italy: ${top.ratio.toFixed(2)}× the Italian share.`)}</span></div></div>` : "";
+      <span>${tr(`${pct(top.share, 1)} dei ${esc(topRow.noun[1])} qui, ${pct(top.national, 1)} in Italia: ${top.ratio.toFixed(2).replace(".", DEC)}× la quota italiana.`, `${pct(top.share, 1)} of ${esc(topRow.noun[1])} here, ${pct(top.national, 1)} in Italy: ${top.ratio.toFixed(2)}× the Italian share.`, `이곳에서는 ${esc(topRow.noun[1])}이(가) ${pct(top.share, 1)}, 이탈리아 전체에서는 ${pct(top.national, 1)}: 이탈리아 비율의 ${top.ratio.toFixed(2).replace(".", DEC)}배`)}</span></div></div>` : "";
 
   const rows = ROWS.map((rd) => {
     const row = row0[rd.id];
@@ -170,7 +191,7 @@ export function citizensHtml(m, data) {
       const s = nat[rd.id].shares[k] || 0;
       return s > 0 ? `<i style="flex:${s};background:${esc(CATEGORY_COLOR[rd.id]?.[k] || "#888")}" title="${esc(SHORT[rd.id]?.[k] || k)}: ${pct(s, 1)} ${tr("in Italia", "in Italy")}"></i>` : "";
     }).join("")}</div></div>` : "";
-    const cap = tr(`Ogni figurina ≈ ${compact(per)} ${rd.noun[1]} · ${compact(row.total)} in tutto`, `Each figure ≈ ${compact(per)} ${rd.noun[1]} · ${compact(row.total)} in all`);
+    const cap = tr(`Ogni figurina ≈ ${compact(per)} ${rd.noun[1]} · ${compact(row.total)} in tutto`, `Each figure ≈ ${compact(per)} ${rd.noun[1]} · ${compact(row.total)} in all`, `피규어 1개 ≈ ${rd.noun[1]} ${compact(per)} · 총 ${compact(row.total)}`);
     const extra = rd.id === "age" && med != null ? ` · ${tr("età mediana", "median age")} ${med.toFixed(1).replace(".", DEC)}${usMed != null ? ` (${tr("Italia", "Italy")} ${usMed.toFixed(1).replace(".", DEC)})` : ""}` : "";
     return `<div class="cv-cz-row" data-row="${rd.id}" style="--n:${n}">${head}
       <div class="cv-figs" role="group" aria-label="${esc(rd.title)}: ${keys.filter((k) => figs[k]).map((k) => `${figs[k]} su ${n} ${SHORT[rd.id]?.[k] || k}`).join(", ")}">${cells.join("")}</div>

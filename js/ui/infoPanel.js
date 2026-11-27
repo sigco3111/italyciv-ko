@@ -28,7 +28,7 @@ export function yieldGrid(nation, yields, ranks = null, rankOf = 0) {
         <div class="ico" style="color:${esc(y.color)}">${glyph(y, 20)}</div>
         <div class="val" style="color:${esc(y.color)}">${splitUnit(yieldValue(y, v))}</div>
         <div class="lbl">${esc(label)}</div>
-        ${r ? `<div class="rank" title="${t(`Posizione tra le ${rankOf} regioni (1 = la più grande)`, `Rank among the ${rankOf} regions (1 = largest)`)}">${t(`${r}ª su ${rankOf}`, `#${r} of ${rankOf}`)}</div>` : ""}</div>`;
+        ${r ? `<div class="rank" title="${t(`Posizione tra le ${rankOf} regioni (1 = la più grande)`, `Rank among the ${rankOf} regions (1 = largest)`, `${rankOf}개 지역 중 순위 (1 = 가장 큼)`)}">${t(`${r}ª su ${rankOf}`, `#${r} of ${rankOf}`, `${rankOf}곳 중 ${r}위`)}</div>` : ""}</div>`;
     })
     .join("");
 }
@@ -71,7 +71,7 @@ export function industries(o, nation, limit = 0) {
       const share = v / total;
       const nShare = (n.jobs?.[k] || 0) / nTotal;
       const lq = nShare > 0 ? share / nShare : 1;
-      const tip = t(`Quota dei posti di lavoro ${lq.toFixed(1)}× quella nazionale`, `Share of jobs is ${lq.toFixed(1)}× the national share`);
+      const tip = t(`Quota dei posti di lavoro ${lq.toFixed(1)}× quella nazionale`, `Share of jobs is ${lq.toFixed(1)}× the national share`, `일자리 비중이 전국 평균의 ${lq.toFixed(1)}배`);
       const badge = lq >= 1.3 ? `<span class="lq hi" title="${tip}">×${lq.toFixed(1)}</span>`
         : lq <= 0.6 ? `<span class="lq lo" title="${tip}">×${lq.toFixed(1)}</span>` : "";
       return `<div class="ind"><span aria-hidden="true">${icon(`i-${k}`, DISTRICT_ICON[k] || "•")}</span>
@@ -95,7 +95,7 @@ export function growthSpan(o, n = null) {
   const p = (g) => `${g >= 0 ? "+" : "−"}${Math.abs(g * 100).toFixed(1).replace(".", DEC)}%`;
   const period = yrs ? `${yrs[0]}–${yrs[1]}` : t("negli ultimi anni", "in recent years");
   const us = Number.isFinite(n?.growth) ? ` (${t("Italia", "Italy")} ${p(n.growth)})` : "";
-  const tip = t(`Variazione dei residenti ${period} (ISTAT, 1° gennaio): ${p(o.growth)}${us}`, `Population change ${period} (ISTAT, 1 January): ${p(o.growth)}${us}`);
+  const tip = t(`Variazione dei residenti ${period} (ISTAT, 1° gennaio): ${p(o.growth)}${us}`, `Population change ${period} (ISTAT, 1 January): ${p(o.growth)}${us}`, `주민 증감 ${period} (ISTAT, 1월 1일 기준): ${p(o.growth)}${us}`);
   const cls = o.growth >= 0 ? "good" : "bad";
   return ` · <span class="growth ${cls}" title="${esc(tip)}">${o.growth >= 0 ? "▲" : "▼"} ${Math.abs(o.growth * 100).toFixed(1).replace(".", DEC)}%${
     yrs ? ` <span class="since">${t("dal", "since")} ${yrs[0]}</span>` : ""}</span>`;

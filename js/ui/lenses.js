@@ -275,7 +275,7 @@ export function initLensDock(opts) {
     });
     legend.querySelector(".lg-cats")?.classList.toggle("filtered", !!band);
     if (hint) {
-      hint.textContent = picked >= 0 ? tr(`Solo ${l.categories[picked].name}`, `Showing only ${l.categories[picked].name}`) : tr("Clicca su una categoria per mostrare solo quella", "Click a category to show only it");
+      hint.textContent = picked >= 0 ? tr(`Solo ${l.categories[picked].name}`, `Showing only ${l.categories[picked].name}`, `${l.categories[picked].name}만 표시`) : tr("Clicca su una categoria per mostrare solo quella", "Click a category to show only it");
       hint.classList.toggle("on", picked >= 0);
     }
   }
@@ -301,7 +301,7 @@ export function initLensDock(opts) {
         <button class="icon-btn lg-close" aria-label="${tr("Spegni la lente (torna al terreno)", "Turn the lens off (back to terrain)")}" title="${tr("Torna al terreno", "Back to terrain")}">${icon("close", "✕", { size: 11 })}</button></div>
       <div class="desc">${esc(l.description || l.unit || "")}</div>
       ${noteHtml(l)}
-      <div class="lg-scale" role="slider" tabindex="0" aria-label="${tr(`Evidenzia un intervallo di valori di ${esc(l.name)}. Passa sopra o trascina; le frecce spostano l'evidenziazione, Esc la toglie.`, `Highlight a range of ${esc(l.name)} values. Hover or drag; arrow keys move the highlight, Escape clears it.`)}"
+      <div class="lg-scale" role="slider" tabindex="0" aria-label="${tr(`Evidenzia un intervallo di valori di ${esc(l.name)}. Passa sopra o trascina; le frecce spostano l'evidenziazione, Esc la toglie.`, `Highlight a range of ${esc(l.name)} values. Hover or drag; arrow keys move the highlight, Escape clears it.`, `${esc(l.name)} 값의 구간을 강조합니다. 마우스를 올리거나 드래그하세요. 화살표 키로 이동, Esc로 해제.`)}"
         aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
         <canvas class="lg-hist" aria-hidden="true"></canvas>
         <div class="ramp" style="background:linear-gradient(90deg, ${l.ramp.map(esc).join(",")})"><div class="band-mark" hidden></div></div>
@@ -368,7 +368,7 @@ export function initLensDock(opts) {
       const hi = band[1] >= 1 ? "≥ " + formatLensValue(active, lensValueAt(active, a)) : null;
       const txt = band[0] <= 0 && band[1] >= 1 ? tr("tutti i valori", "all values")
         : lo || hi || `${formatLensValue(active, lensValueAt(active, a))} – ${formatLensValue(active, lensValueAt(active, b))}`;
-      hint.textContent = tr(`Solo ${txt}`, `Showing only ${txt}`);
+      hint.textContent = tr(`Solo ${txt}`, `Showing only ${txt}`, `${txt}만 표시`);
       hint.classList.add("on");
       scale.setAttribute("aria-valuenow", String(Math.round(((a + b) / 2) * 100)));
     }

@@ -3,7 +3,7 @@ import { U } from "../../../format.js";
 // Number formatting for the advisor kit, built on web/js/format.js.
 // Formats follow lenses.json / counties.json: int | usd | pct (0..1 fraction) | float | minutes | years | km2 | text,
 // plus a few of our own: money (compact $), signed (signed %), lq (×1.23), mw, count, ratio (×4.2).
-import { DEC, locale } from "../../../i18n.js";
+import { DEC, locale, KO } from "../../../i18n.js";
 import { compact, dollars, int, money, pct } from "../../../format.js";
 import { fin } from "./util.js";
 
@@ -17,6 +17,12 @@ export function count3(n) {
   if (!fin(n)) return "–";
   const a = Math.abs(n);
   const sig = (d, unit) => cm((n / d).toFixed(a / d >= 100 ? 0 : a / d >= 10 ? 1 : 2)) + unit;
+  if (KO) {
+    if (a >= 1e12) return sig(1e12, "조");
+    if (a >= 1e8) return sig(1e8, "억");
+    if (a >= 1e4) return sig(1e4, "만");
+    return int(n);
+  }
   if (a >= 1e9) return sig(1e9, U.b);
   if (a >= 1e6) return sig(1e6, U.m);
   if (a >= 1e4) return sig(1e3, U.k);
@@ -38,7 +44,7 @@ export function fmtValue(format, v, unit) {
     case "lq": return `×${cm(v.toFixed(2))}`;
     case "ratio": return `×${cm(v.toFixed(1))}`;
     case "minutes": return `${cm(v.toFixed(1))} min`;
-    case "years": return `${cm(v.toFixed(1))} ${EN ? "yrs" : "anni"}`;
+    case "years": return `${cm(v.toFixed(1))} ${KO ? "년" : EN ? "yrs" : "anni"}`;
     case "km2": return `${int(v)} km²`;
     case "mw": return mw(v);
     case "float": return Math.abs(v) >= 100 ? int(v) : Math.abs(v) >= 10 ? cm(v.toFixed(1)) : cm(v.toFixed(2));
@@ -81,14 +87,22 @@ export function fmtShort(format, v) {
 export function parseNum(text, format) {
   if (text == null) return null;
   let s = String(text).trim().toLowerCase().replace(/^−/, "-");
-  s = EN ? s.replace(/[€$\s,]/g, "")
-    : s.replace(/[€$\s.]/g, "").replace(",", ".").replace(/mila$/, "k").replace(/mln$/, "m").replace(/mld$/, "b");
+  let kmult = 1;
+  if (KO) {
+    s = s.replace(/[€$\s,]/g, "");
+    if (s.endsWith("조")) { kmult = 1e12; s = s.slice(0, -1); }
+    else if (s.endsWith("억")) { kmult = 1e8; s = s.slice(0, -1); }
+    else if (s.endsWith("만")) { kmult = 1e4; s = s.slice(0, -1); }
+  } else {
+    s = EN ? s.replace(/[€$\s,]/g, "")
+      : s.replace(/[€$\s.]/g, "").replace(",", ".").replace(/mila$/, "k").replace(/mln$/, "m").replace(/mld$/, "b");
+  }
   if (!s) return null;
   let isPct = false;
   if (s.endsWith("%")) { isPct = true; s = s.slice(0, -1); }
   const m = /^(-?\d*\.?\d+)([kmbt]?)$/i.exec(s);
   if (!m) return null;
-  let v = parseFloat(m[1]) * ({ "": 1, k: 1e3, m: 1e6, b: 1e9, t: 1e12 })[m[2].toLowerCase()];
+  let v = parseFloat(m[1]) * ({ "": 1, k: 1e3, m: 1e6, b: 1e9, t: 1e12 })[m[2].toLowerCase()] * kmult;
   if ((format === "pct" || format === "signed") && (isPct || Math.abs(v) > 1)) v /= 100;
   return v;
 }

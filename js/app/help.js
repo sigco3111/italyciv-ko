@@ -1,6 +1,6 @@
 // Keyboard & mouse cheat-sheet.
 import { icon } from "../ui/icon.js";
-import { EN, t } from "../i18n.js";
+import { EN, KO, t } from "../i18n.js";
 
 const isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent || "");
 const MOD = isMac ? "⌘" : "Ctrl";
@@ -49,7 +49,29 @@ const ROWS_EN = [
   ]],
 ];
 
-const ROWS = EN ? ROWS_EN : ROWS_IT;
+const ROWS_KO = [
+  ["이동", [
+    [["드래그", "←↑→↓", "WASD"], "지도 이동"],
+    [["휠", "+", "–"], "확대·축소"],
+    [["더블 클릭"], "한 지점으로 확대"],
+    [["두 손가락"], "모아서 확대·축소, 드래그로 이동 (터치)"],
+    [["미니맵"], "클릭하거나 드래그해서 바로 이동"],
+  ]],
+  ["탐색", [
+    [["도시 클릭"], "도시 화면 열기"],
+    [["땅 클릭"], "해당 지역 열기"],
+    [["/", `${MOD} K`], "도시·지역 검색"],
+    [["L", "Shift L"], "다음 / 이전 렌즈"],
+    [["범례"], "눈금에 마우스를 올리거나 드래그해 그 구간만 표시"],
+    [["R"], "자원 표시·숨기기"],
+  ]],
+  ["패널", [
+    [["?"], "이 도움말"],
+    [["Esc"], "도움말, 검색, 알마낙, 패널 순으로 닫기"],
+  ]],
+];
+
+const ROWS = KO ? ROWS_KO : EN ? ROWS_EN : ROWS_IT;
 
 export function initHelp() {
   const modal = document.getElementById("help");
@@ -67,7 +89,9 @@ export function initHelp() {
       Il link nella barra degli indirizzi riapre sempre esattamente questa vista.
       Codice sorgente: <a href="https://github.com/linker81/italyciv/">italiaciv</a> (MIT; adattamento all'Italia di usaciv di Andrej Karpathy, vedi il README).`, `Every number traces back to public data: open the <b>Almanac</b> for sources.
       The link in the address bar always reopens this exact view.
-      Source code:<a href="https://github.com/linker81/italyciv/">italiaciv</a> (MIT; an adaptation to Italy of Andrej Karpathy's usaciv, see its README).`)}</p>`;
+      Source code:<a href="https://github.com/linker81/italyciv/">italiaciv</a> (MIT; an adaptation to Italy of Andrej Karpathy's usaciv, see its README).`, `모든 수치는 공개 데이터를 바탕으로 합니다: 출처는 <b>알마낙</b>에서 확인하세요.
+      주소창의 링크는 언제나 이 화면을 그대로 다시 엽니다.
+      소스 코드: <a href="https://github.com/linker81/italyciv/">italiaciv</a> (MIT; Andrej Karpathy의 usaciv를 이탈리아용으로 바꾼 것, README 참고).`)}</p>`;
 
   const close = () => {
     if (modal.hidden) return;

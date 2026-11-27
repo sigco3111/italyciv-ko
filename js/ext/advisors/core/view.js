@@ -98,7 +98,7 @@ export function lensButton(app, lensId, label) {
   const sync = () => {
     const on = app.state.lens?.id === lensId;
     b.setAttribute("aria-pressed", String(on));
-    b.innerHTML = `${icon(lens.icon || "layers", lens.emoji || "🗺️", { size: 14 })}<span>${esc(on ? tr(`Lente ${lens.name} attiva`, `Showing ${lens.name} lens`) : label || tr(`Mostra la lente ${lens.name} sulla mappa`, `Show ${lens.name} lens on map`))}</span>`;
+    b.innerHTML = `${icon(lens.icon || "layers", lens.emoji || "🗺️", { size: 14 })}<span>${esc(on ? tr(`Lente ${lens.name} attiva`, `Showing ${lens.name} lens`, `${lens.name} 렌즈 켜짐`) : label || tr(`Mostra la lente ${lens.name} sulla mappa`, `Show ${lens.name} lens on map`, `지도에 ${lens.name} 렌즈 표시`))}</span>`;
   };
   sync();
   b.addEventListener("click", () => {
